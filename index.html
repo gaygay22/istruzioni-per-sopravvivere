@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Istruzioni per sopravvivere alla guerra</title>
+<meta name="description" content="Un viaggio interdisciplinare tra guerra, memoria e costruzione della pace.">
+<style>
+:root {
+  --bg:#111111;
+  --panel:#1b1b1b;
+  --text:#eeeae2;
+  --muted:#aaa49a;
+  --red:#9f2929;
+  --line:#393634;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia, "Times New Roman", serif;
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+header {
+  position:sticky;top:0;z-index:10;
+  background:rgba(17,17,17,.95);
+  border-bottom:1px solid var(--line);
+  padding:15px 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
+}
+.logo {
+  font-family:Arial,sans-serif;
+  font-size:12px;font-weight:bold;
+  letter-spacing:2px;
+}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {
+  font-family:Arial,sans-serif;
+  font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:1px;
+}
+nav a:hover {color:white}
+.hero {
+  min-height:85vh;
+  display:flex;align-items:center;
+  padding:90px 9%;
+  position:relative;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.45)),
+  url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content {max-width:850px}
+.eyebrow {
+  color:#d36b60;font-family:Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:4px;
+  font-size:11px;
+}
+h1 {
+  font-size:clamp(43px,8vw,92px);
+  line-height:1.02;
+  font-weight:normal;
+  margin:25px 0;
+  max-width:900px;
+}
+h1 span {color:#b43b35}
+.hero p {
+  max-width:570px;color:#d0cbc3;
+  font-size:18px;
+}
+.cta {
+  display:inline-block;margin-top:30px;
+  background:var(--red);padding:14px 24px;
+  font-family:Arial,sans-serif;
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+.cta:hover {background:#c13a32;transform:translateY(-2px)}
+section {padding:85px 9%;scroll-margin-top:70px}
+.section-label {
+  font-family:Arial,sans-serif;
+  color:#c45a51;font-size:11px;
+  letter-spacing:3px;text-transform:uppercase;
+}
+h2 {font-size:clamp(30px,5vw,52px);font-weight:normal;line-height:1.15}
+.intro {max-width:750px;color:var(--muted);font-size:18px}
+.quote {
+  border-left:3px solid var(--red);
+  padding:15px 25px;margin:40px 0;
+  font-size:24px;font-style:italic;
+  max-width:800px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;margin-top:40px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:28px;min-height:230px;
+  display:flex;flex-direction:column;
+  transition:.25s;
+}
+.card:hover {border-color:#a63a34;transform:translateY(-4px)}
+.number {
+  font-family:Arial,sans-serif;
+  color:#b64b42;font-size:12px;letter-spacing:2px;
+}
+.card h3 {font-size:25px;font-weight:normal;margin:20px 0 10px}
+.card p {font-size:14px;color:var(--muted);margin:0 0 20px}
+.card a {
+  margin-top:auto;color:#d66b61;
+  font-family:Arial,sans-serif;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.dark {background:#191817}
+.timeline {border-left:1px solid #6c3934;margin:35px 0 0 8px;padding-left:28px}
+.event {position:relative;margin:0 0 28px}
+.event:before {
+  content:"";position:absolute;left:-34px;top:9px;
+  width:10px;height:10px;background:var(--red);
+  border-radius:50%;
+}
+.event strong {color:#d66b61;font-family:Arial,sans-serif}
+.event p {color:var(--muted);margin:5px 0}
+footer {
+  padding:45px 9%;border-top:1px solid var(--line);
+  color:var(--muted);font-family:Arial,sans-serif;
+  font-size:11px;letter-spacing:1px;
+}
+footer strong {color:var(--text)}
+@media(max-width:650px) {
+  header {align-items:flex-start;flex-direction:column}
+  nav {gap:12px}
+  .hero {min-height:75vh;padding:65px 7%}
+  section {padding:65px 7%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">ARCHIVIO / 2026</a>
+  <nav>
+    <a href="#progetto">Progetto</a>
+    <a href="#percorsi">Percorsi</a>
+    <a href="#cronologia">Cronologia</a>
+    <a href="#fonti">Fonti</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Web-documentario interdisciplinare</div>
+    <h1>ISTRUZIONI PER<br>SOPRAVVIVERE<br>ALLA <span>GUERRA.</span></h1>
+    <p>Mappe per costruire la pace. Un viaggio attraverso la storia, il corpo, l'alimentazione, la cultura e le relazioni tra gli Stati.</p>
+    <a class="cta" href="#progetto">Entra nell'archivio &nbsp; →</a>
+  </div>
+</section>
+
+<section id="progetto">
+  <div class="section-label">00 / Il progetto</div>
+  <h2>La guerra non finisce<br>quando tacciono le armi.</h2>
+  <p class="intro">
+    Ogni conflitto lascia conseguenze che attraversano le generazioni.
+    Cambia il modo in cui le persone mangiano, vivono, si allenano,
+    pensano e costruiscono le proprie società.
+  </p>
+  <div class="quote">
+    «Capire la guerra è il primo passo per comprendere il valore della pace.»
+  </div>
+  <p class="intro">
+    Questo progetto racconta la guerra da prospettive diverse,
+    mettendo in relazione sei discipline per costruire un percorso
+    di conoscenza, memoria e responsabilità.
+  </p>
+</section>
+
+<section class="dark" id="percorsi">
+  <div class="section-label">01 / Sei prospettive</div>
+  <h2>Esplora i percorsi.</h2>
+  <p class="intro">Sei discipline, un unico filo conduttore: comprendere le conseguenze della guerra e le possibilità della pace.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="number">01 / STORIA</div>
+      <h3>La guerra del Vietnam</h3>
+      <p>Un conflitto della Guerra fredda. Le origini, gli interventi internazionali e le conseguenze sulla popolazione.</p>
+      <a href="#storia">Esplora il tema →</a>
+    </article>
+    <article class="card">
+      <div class="number">02 / LETTERATURA</div>
+      <h3>L'uomo e la violenza</h3>
+      <p>Salvatore Quasimodo e la poesia Uomo del mio tempo: memoria, distruzione e responsabilità umana.</p>
+      <a href="#italiano">Esplora il tema →</a>
+    </article>
+    <article class="card">
+      <div class="number">03 / SCIENZE ALIMENTARI</div>
+      <h3>La fame in guerra</h3>
+      <p>Razionamento, tessere annonarie, conservazione e alimentazione dei soldati e della popolazione italiana.</p>
+      <a href="#alimentazione">Esplora il tema →</a>
+    </article>
+    <article class="card">
+      <div class="number">04 / SCIENZE MOTORIE</div>
+      <h3>Il corpo addestrato</h3>
+      <p>La ginnastica premilitare, Georges Hébert e l'evoluzione dell'allenamento funzionale.</p>
+      <a href="#motoria">Esplora il tema →</a>
+    </article>
+    <article class="card">
+      <div class="number">05 / ENGLISH</div>
+      <h3>World War II</h3>
+      <p>An overview of the Second World War, its major events and its impact on civilians and societies.</p>
+      <a href="#inglese">Explore the topic →</a>
+    </article>
+    <article class="card">
+      <div class="number">06 / ECONOMIA</div>
+      <h3>Costruire la pace</h3>
+      <p>Il diritto internazionale, l'ONU, la NATO e l'Unione Europea: cooperazione tra Stati.</p>
+      <a href="#economia">Esplora il tema →</a>
+    </article>
+  </div>
+</section>
+
+<section id="cronologia">
+  <div class="section-label">02 / Linea del tempo</div>
+  <h2>Il secolo dei conflitti.</h2>
+  <p class="intro">Alcune tappe fondamentali per orientarsi nella storia contemporanea.</p>
+  <div class="timeline">
+    <div class="event">
+      <strong>1914 – 1918</strong>
+      <p>Prima guerra mondiale.</p>
+    </div>
+    <div class="event">
+      <strong>1939 – 1945</strong>
+      <p>Seconda guerra mondiale.</p>
+    </div>
+    <div class="event">
+      <strong>1945</strong>
+      <p>Nasce l'Organizzazione delle Nazioni Unite.</p>
+    </div>
+    <div class="event">
+      <strong>1947 – 1991</strong>
+      <p>La Guerra fredda ridefinisce gli equilibri internazionali.</p>
+    </div>
+    <div class="event">
+      <strong>1955 – 1975</strong>
+      <p>La guerra del Vietnam.</p>
+    </div>
+    <div class="event">
+      <strong>1949</strong>
+      <p>Nasce la NATO.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="storia">
+  <div class="section-label">01 / Storia</div>
+  <h2>La guerra del Vietnam.</h2>
+  <p class="intro">Un conflitto che ha segnato profondamente la seconda metà del Novecento, diventando uno dei simboli delle tensioni della Guerra fredda.</p>
+</section>
+
+<section id="italiano">
+  <div class="section-label">02 / Italiano</div>
+  <h2>Uomo del mio tempo.</h2>
+  <p class="intro">Salvatore Quasimodo riflette sulla capacità dell'uomo di ripetere la violenza anche dopo aver conosciuto la distruzione della guerra.</p>
+</section>
+
+<section class="dark" id="alimentazione">
+  <div class="section-label">03 / Scienze alimentari</div>
+  <h2>Quando il cibo diventa sopravvivenza.</h2>
+  <p class="intro">Durante le guerre mondiali, disponibilità degli alimenti, razionamento e conservazione diventano questioni fondamentali per soldati e civili.</p>
+</section>
+
+<section id="motoria">
+  <div class="section-label">04 / Scienze motorie</div>
+  <h2>Essere forti per essere utili.</h2>
+  <p class="intro">Georges Hébert e il Metodo Naturale: il rapporto tra preparazione fisica, addestramento e sviluppo dell'allenamento funzionale.</p>
+</section>
+
+<section class="dark" id="inglese">
+  <div class="section-label">05 / English</div>
+  <h2>World War II.</h2>
+  <p class="intro">A look at the Second World War, from its causes to its consequences, with particular attention to civilian life and the post-war world.</p>
+</section>
+
+<section id="economia">
+  <div class="section-label">06 / Economia</div>
+  <h2>La pace come cooperazione.</h2>
+  <p class="intro">International law, the United Nations, NATO and the European Union: institutions designed to encourage cooperation and international stability.</p>
+</section>
+
+<section class="dark" id="fonti">
+  <div class="section-label">07 / Documentazione</div>
+  <h2>La memoria richiede fonti.</h2>
+  <p class="intro">Ogni contenuto di questo archivio dovrà essere accompagnato da fonti verificabili, riferimenti bibliografici e criteri di ricerca. Il dossier documenterà il percorso di lavoro e le scelte effettuate.</p>
+</section>
+</main>
+
+<footer>
+  <strong>ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA</strong><br><br>
+  MAPPE PER COSTRUIRE LA PACE · PROGETTO SCOLASTICO · 2026
+</footer>
+
+</body>
+    </html>
+    
