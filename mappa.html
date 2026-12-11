@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlante del Vietnam | Archivio</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111;color:#eeeae2;
+ font-family:Georgia,serif;
+}
+header{
+ padding:20px 7%;border-bottom:1px solid #393634;
+ display:flex;justify-content:space-between;align-items:center;
+ font-family:Arial,sans-serif;gap:15px;
+}
+header a{color:#c45a51;text-decoration:none;font-size:12px}
+.brand{font-size:12px;letter-spacing:2px}
+.hero{padding:55px 7% 25px}
+.eyebrow{
+ color:#c45a51;font:11px Arial;letter-spacing:3px;
+}
+h1{font-size:clamp(38px,7vw,72px);font-weight:normal;margin:15px 0}
+.intro{color:#aaa49a;max-width:700px;line-height:1.7}
+.map-wrap{padding:20px 7% 55px}
+.map-title{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ margin-bottom:15px;
+}
+.map-title span{font:11px Arial;color:#c45a51;letter-spacing:2px}
+#map{
+ height:580px;width:100%;border:1px solid #393634;
+ background:#242424;
+}
+.legend{
+ display:flex;gap:18px;flex-wrap:wrap;
+ padding:18px 0;color:#aaa49a;font:12px Arial;
+}
+.dot{display:inline-block;width:9px;height:9px;
+ background:#a93630;border-radius:50%;margin-right:7px}
+.notice{
+ background:#1b1b1b;border-left:3px solid #9f2929;
+ padding:20px;margin-top:20px;color:#c5beb4;
+ line-height:1.6;font-size:14px;
+}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{
+ background:#1b1b1b;color:#eeeae2;
+}
+.leaflet-popup-content{font-family:Georgia,serif;min-width:190px}
+.leaflet-popup-content h3{margin:5px 0;color:#d66b61;font-size:19px}
+.leaflet-popup-content p{line-height:1.5;color:#ccc;font-size:13px}
+.popup-date{font:10px Arial;letter-spacing:1px;color:#d66b61}
+.detail-link{
+ display:inline-block;background:#9f2929;color:white!important;
+ padding:9px 13px;text-decoration:none;
+ font:11px Arial;letter-spacing:1px;
+}
+.detail-link:hover{background:#c13a32}
+footer{
+ padding:30px 7%;border-top:1px solid #393634;
+ color:#888;font:11px Arial;letter-spacing:1px;
+}
+@media(max-width:600px){
+ #map{height:480px}
+ header{align-items:flex-start;flex-direction:column}
+ .hero{padding-top:40px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">ARCHIVIO / STORIA</div>
+ <a href="index.html">← TORNA ALLA HOMEPAGE</a>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">ATLANTE STORICO / 1954–1975</div>
+ <h1>La guerra<br>del Vietnam.</h1>
+ <p class="intro">
+ Un territorio diviso, una guerra internazionale e milioni di vite
+ trasformate dal conflitto. Esplora i luoghi che hanno segnato
+ la storia del Vietnam.
+ </p>
+</section>
+
+<section class="map-wrap">
+ <div class="map-title">
+  <span>01 / MAPPA INTERATTIVA</span>
+  <span>CLICCA SUI PUNTI PER ESPLORARE</span>
+ </div>
+
+ <div id="map"></div>
+
+ <div class="legend">
+  <span><i class="dot"></i>Luoghi ed eventi storici</span>
+  <span>1954–1975</span>
+ </div>
+
+ <div class="notice">
+  <strong>Come esplorare l'atlante</strong><br>
+  Seleziona un punto sulla cartina. Si aprirà una scheda con
+  una spiegazione introduttiva e un collegamento alla pagina
+  di approfondimento storico.
+ </div>
+</section>
+
+<footer>
+ ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA · MAPPE PER COSTRUIRE LA PACE
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map = L.map('map').setView([16.1,107.8],6);
+
+L.tileLayer(
+ 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+ {
+  attribution:'&copy; OpenStreetMap contributors',
+  maxZoom:18
+ }
+).addTo(map);
+
+const places = [
+{
+ name:"Hanoi",
+ date:"1945–1975",
+ coords:[21.0285,105.8542],
+ info:"Capitale del Vietnam del Nord e centro politico della Repubblica Democratica del Vietnam. Fu anche bersaglio di intensi bombardamenti.",
+ link:"vietnam.html#hanoi"
+},
+{
+ name:"Dien Bien Phu",
+ date:"7 MAGGIO 1954",
+ coords:[21.386,103.016],
+ info:"La sconfitta francese segnò la fine della presenza coloniale francese in Indocina e aprì la strada agli accordi di Ginevra.",
+ link:"vietnam.html#dienbienphu"
+},
+{
+ name:"17° parallelo",
+ date:"1954",
+ coords:[17.5,106.5],
+ info:"Linea di demarcazione militare che separò temporaneamente il Vietnam del Nord dal Vietnam del Sud. Non era stata concepita come confine internazionale definitivo.",
+ link:"vietnam.html#parallelo"
+},
+{
+ name:"Khe Sanh",
+ date:"1968",
+ coords:[16.617,106.737],
+ info:"Base militare teatro di un lungo assedio durante il 1968, nel contesto dell'offensiva del Tet.",
+ link:"vietnam.html#khesanh"
+},
+{
+ name:"Hue",
+ date:"GENNAIO–MARZO 1968",
+ coords:[16.4637,107.5909],
+ info:"La città fu teatro di intensi combattimenti durante l'offensiva del Tet. Il centro urbano subì gravi distruzioni.",
+ link:"vietnam.html#hue"
+},
+{
+ name:"Da Nang",
+ date:"1965",
+ coords:[16.0544,108.2022],
+ info:"Nel marzo 1965 vi sbarcarono i primi reparti di combattimento dei Marines statunitensi.",
+ link:"vietnam.html#danang"
+},
+{
+ name:"My Lai",
+ date:"16 MARZO 1968",
+ coords:[15.234,108.87],
+ info:"Qui avvenne un massacro di civili vietnamiti compiuto da militari statunitensi, divenuto simbolo delle atrocità del conflitto.",
+ link:"vietnam.html#mylai"
+},
+{
+ name:"Saigon",
+ date:"30 APRILE 1975",
+ coords:[10.8231,106.6297],
+ info:"La caduta della città segnò la fine della guerra e del governo del Vietnam del Sud.",
+ link:"vietnam.html#saigon"
+},
+{
+ name:"Sentiero di Ho Chi Minh",
+ date:"ANNI 1950–1975",
+ coords:[16.2,106.1],
+ info:"Una complessa rete di percorsi logistici attraverso Laos e Cambogia utilizzata per trasportare uomini e rifornimenti verso il Sud.",
+ link:"vietnam.html#sentiero"
+}
+];
+
+const icon = L.divIcon({
+ className:"",
+ html:'<div style="width:15px;height:15px;background:#b43b35;border:2px solid #fff;border-radius:50%;box-shadow:0 0 12px #9f2929"></div>',
+ iconSize:[15,15],
+ iconAnchor:[7,7]
+});
+
+places.forEach(place=>{
+ const marker=L.marker(place.coords,{icon}).addTo(map);
+
+ marker.bindPopup(`
+  <div class="popup-date">${place.date}</div>
+  <h3>${place.name}</h3>
+  <p>${place.info}</p>
+  <a class="detail-link" href="${place.link}">
+   APPROFONDISCI →
+  </a>
+ `);
+});
+</script>
+
+</body>
+</html>
