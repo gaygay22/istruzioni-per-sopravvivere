@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'uomo non ha imparato | Archivio</title>
+
+<style>
+:root{
+ --bg:#0b0b0c;
+ --panel:#151415;
+ --red:#a83c36;
+ --gold:#bba47b;
+ --white:#eee9df;
+ --muted:#a49d94;
+ --line:#393331;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+ opacity:.10;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+header{
+ position:absolute;
+ top:0;left:0;width:100%;
+ padding:25px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ z-index:10;
+ font-family:Arial,sans-serif;
+}
+
+.brand{
+ font-size:11px;
+ letter-spacing:3px;
+ color:#d5c9b8;
+}
+
+header a{
+ color:#c5a18e;
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.hero{
+ min-height:100vh;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:120px 10%;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 75% 45%,#4a2421 0%,transparent 35%),
+ radial-gradient(ellipse at 20% 85%,#27201d 0%,transparent 45%),
+ linear-gradient(125deg,#090909,#171313 65%,#080808);
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:500px;height:500px;
+ border:1px solid #79534b;
+ border-radius:50%;
+ right:-100px;top:15%;
+ opacity:.2;
+ box-shadow:0 0 100px #9f3c3330,inset 0 0 100px #9f3c3320;
+ animation:orbit 35s linear infinite;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:330px;height:330px;
+ border:1px solid #bba47b;
+ border-radius:50%;
+ right:10px;top:26%;
+ opacity:.12;
+ animation:orbit 25s linear infinite reverse;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:850px;
+ animation:appear 1.8s ease both;
+}
+
+.eyebrow{
+ color:#c47b6d;
+ font:11px Arial,sans-serif;
+ letter-spacing:5px;
+ text-transform:uppercase;
+}
+
+.hero h1{
+ font-size:clamp(58px,10vw,125px);
+ line-height:.9;
+ font-weight:normal;
+ letter-spacing:-5px;
+ margin:35px 0;
+}
+
+.hero h1 span{
+ color:#b65a4e;
+ font-style:italic;
+}
+
+.hero p{
+ color:#b6ada2;
+ max-width:520px;
+ font-size:17px;
+ line-height:1.9;
+}
+
+.hero-bottom{
+ margin-top:65px;
+ display:flex;
+ align-items:center;
+ gap:20px;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ color:#bba47b;
+}
+
+.scroll-line{
+ width:60px;height:1px;
+ background:#bba47b;
+ animation:line 2s infinite;
+}
+
+section{padding:110px 10%}
+
+.section-label{
+ color:#b75b50;
+ font:10px Arial,sans-serif;
+ letter-spacing:4px;
+ margin-bottom:25px;
+}
+
+.section-title{
+ font-size:clamp(35px,6vw,65px);
+ font-weight:normal;
+ line-height:1.05;
+ margin:0 0 25px;
+}
+
+.section-intro{
+ color:var(--muted);
+ line-height:1.9;
+ max-width:680px;
+ font-size:16px;
+}
+
+.author{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:70px;
+ align-items:center;
+ background:#101011;
+}
+
+.author-art{
+ min-height:480px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#735147 0%,#302321 25%,#151313 65%,#090909);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.author-art:before{
+ content:"";
+ position:absolute;
+ width:270px;height:390px;
+ border-radius:50% 50% 10% 10%;
+ background:linear-gradient(130deg,#4c3933,#151212 70%);
+ filter:blur(2px);
+ opacity:.7;
+}
+
+.author-art:after{
+ content:"S. Q.";
+ position:absolute;
+ bottom:25px;right:25px;
+ font-size:13px;
+ letter-spacing:5px;
+ color:#c2a98a;
+}
+
+.portrait-symbol{
+ position:relative;
+ z-index:2;
+ width:190px;height:260px;
+ border:1px solid #a48b72;
+ border-radius:48% 48% 5% 5%;
+ opacity:.55;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#d7c3a6;
+ font-size:75px;
+ font-style:italic;
+}
+
+.author-facts{
+ margin-top:35px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.fact{
+ border-top:1px solid var(--line);
+ padding-top:15px;
+}
+
+.fact strong{
+ display:block;
+ color:var(--gold);
+ font-size:24px;
+ font-weight:normal;
+ margin-bottom:8px;
+}
+
+.fact span{
+ color:var(--muted);
+ font:10px Arial,sans-serif;
+ letter-spacing:1px;
+}
+
+.poem{
+ background:
+ linear-gradient(90deg,#0b0b0c 0%,#181313 50%,#0b0b0c 100%);
+ text-align:center;
+}
+
+.poem-inner{max-width:850px;margin:auto}
+
+.poem-card{
+ margin:55px auto;
+ padding:55px 30px;
+ border-top:1px solid #62423b;
+ border-bottom:1px solid #62423b;
+ background:#15111180;
+}
+
+.poem-card p{
+ font-size:clamp(22px,4vw,36px);
+ line-height:1.5;
+ font-style:italic;
+ color:#e4d7c8;
+}
+
+.poem-card small{
+ color:#b75b50;
+ font:10px Arial,sans-serif;
+ letter-spacing:3px;
+}
+
+.reveal-button,.action-button{
+ border:1px solid #8e5148;
+ background:transparent;
+ color:#e8c5b6;
+ padding:14px 22px;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.reveal-button:hover,.action-button:hover{
+ background:#8e302b;
+ color:white;
+}
+
+.analysis-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:50px;
+}
+
+.analysis-card{
+ background:#171516;
+ border:1px solid #38302e;
+ padding:25px;
+ min-height:210px;
+ cursor:pointer;
+ transition:.35s;
+}
+
+.analysis-card:hover{
+ transform:translateY(-7px);
+ border-color:#a34b42;
+}
+
+.analysis-card .number{
+ color:#b75b50;
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+.analysis-card h3{
+ font-size:23px;
+ font-weight:normal;
+ margin:25px 0 12px;
+}
+
+.analysis-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.analysis-card .extra{
+ display:none;
+ color:#d8b8a8;
+ border-top:1px solid #493a35;
+ margin-top:18px;
+ padding-top:15px;
+}
+
+.analysis-card.active .extra{display:block}
+
+.duality{
+ background:#111011;
+}
+
+.duality-controls{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:35px 0 25px;
+}
+
+.duality-controls button{
+ padding:13px 20px;
+ border:1px solid #50403c;
+ background:transparent;
+ color:#bdb2a6;
+ cursor:pointer;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+.duality-controls button.active{
+ background:#87352f;
+ border-color:#87352f;
+ color:white;
+}
+
+.duality-display{
+ min-height:390px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ background:#171414;
+ border:1px solid #39302d;
+}
+
+.duality-image{
+ min-height:390px;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 40%,#8d7660,#302824 45%,#101010 85%);
+}
+
+.duality-image.modern{
+ background:
+ radial-gradient(ellipse at 60% 40%,#a14b3f,#432522 40%,#101010 85%);
+}
+
+.duality-text{
+ padding:45px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.duality-text h3{
+ font-size:36px;
+ font-weight:normal;
+ margin:0 0 20px;
+}
+
+.duality-text p{
+ color:#aaa198;
+ line-height:1.9;
+}
+
+.duality-text .mini-label{
+ color:#b75b50;
+ font:10px Arial,sans-serif;
+ letter-spacing:3px;
+}
+
+.bridge{
+ background:
+ radial-gradient(ellipse at 50% 50%,#30201e 0%,#100e0e 65%);
+}
+
+.bridge-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin-top:50px;
+}
+
+.bridge-card{
+ border:1px solid #51403b;
+ background:#131111c9;
+ padding:30px;
+ cursor:pointer;
+ transition:.35s;
+}
+
+.bridge-card:hover{
+ background:#241817;
+ transform:translateY(-5px);
+ border-color:#b75b50;
+}
+
+.bridge-card:last-child{grid-column:1/-1}
+
+.bridge-card .subject{
+ font:10px Arial,sans-serif;
+ color:#c0786d;
+ letter-spacing:3px;
+}
+
+.bridge-card h3{
+ font-size:27px;
+ font-weight:normal;
+ margin:18px 0;
+}
+
+.bridge-card p{
+ color:#aaa198;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.bridge-card .bridge-more{
+ display:none;
+ color:#e1c4b5;
+ font-size:13px;
+ border-top:1px solid #59423c;
+ padding-top:15px;
+ margin-top:15px;
+ line-height:1.8;
+}
+
+.bridge-card.active .bridge-more{display:block}
+
+.question{
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,#40201e 0%,#171010 35%,#080808 75%);
+}
+
+.question h2{
+ font-size:clamp(38px,7vw,78px);
+ max-width:900px;
+ font-weight:normal;
+ line-height:1.1;
+ margin:25px 0;
+}
+
+.answers{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin:35px 0;
+}
+
+.answers button{
+ background:transparent;
+ border:1px solid #72534a;
+ color:#e9d8c8;
+ padding:16px 22px;
+ cursor:pointer;
+ font:11px Arial,sans-serif;
+ letter-spacing:1px;
+ transition:.3s;
+}
+
+.answers button:hover,.answers button.selected{
+ background:#963e36;
+ border-color:#963e36;
+}
+
+#answer-result{
+ max-width:600px;
+ color:#c6a99b;
+ line-height:1.8;
+ min-height:55px;
+}
+
+footer{
+ padding:40px 7%;
+ border-top:1px solid #342b29;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+ color:#827a72;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+}
+
+footer a{color:#c17a6e}
+
+.progress{
+ position:fixed;
+ top:0;left:0;
+ height:2px;
+ width:0%;
+ background:#b75b50;
+ z-index:50;
+}
+
+.fade{
+ opacity:0;
+ transform:translateY(25px);
+ transition:opacity .9s,transform .9s;
+}
+
+.fade.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes orbit{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+
+@keyframes line{
+ 0%,100%{transform:scaleX(.4);transform-origin:left}
+ 50%{transform:scaleX(1)}
+}
+
+@media(max-width:750px){
+ header{padding:20px 6%}
+ section{padding:80px 7%}
+ .hero{padding:120px 7%}
+ .hero h1{letter-spacing:-3px}
+ .author{grid-template-columns:1fr;gap:35px}
+ .author-art{min-height:330px}
+ .analysis-grid{grid-template-columns:1fr}
+ .duality-display{grid-template-columns:1fr}
+ .duality-image{min-height:220px}
+ .duality-text{padding:30px}
+ .bridge-grid{grid-template-columns:1fr}
+ .bridge-card:last-child{grid-column:auto}
+ .hero:before{right:-300px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+ .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+ <div class="brand">ARCHIVIO / LETTERATURA</div>
+ <a href="index.html">← TORNA ALLA HOMEPAGE</a>
+</header>
+
+<!-- APERTURA -->
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">1946 / SALVATORE QUASIMODO</div>
+
+  <h1>L'uomo<br>non ha<br><span>imparato.</span></h1>
+
+  <p>
+   Le guerre finiscono. Le città vengono ricostruite.
+   La tecnologia avanza.
+   Ma l'essere umano ha davvero imparato dai propri errori?
+  </p>
+
+  <div class="hero-bottom">
+   <div class="scroll-line"></div>
+   SCORRI PER ENTRARE NELL'ESPERIENZA
+  </div>
+ </div>
+</section>
+
+<!-- AUTORE -->
+
+<section class="author fade">
+ <div class="author-art">
+  <div class="portrait-symbol">Q</div>
+ </div>
+
+ <div>
+  <div class="section-label">01 / L'AUTORE</div>
+  <h2 class="section-title">Salvatore<br>Quasimodo.</h2>
+
+  <p class="section-intro">
+   Poeta italiano del Novecento, tra i principali esponenti
+   dell'Ermetismo. La sua poesia attraversa il dolore,
+   la memoria, la condizione umana e le ferite della guerra.
+  </p>
+
+  <p class="section-intro">
+   Nel 1946 pubblica <i>Giorno dopo giorno</i>, raccolta
+   nella quale compare anche <i>Uomo del mio tempo</i>.
+   La tragedia della Seconda guerra mondiale diventa
+   una riflessione sulla responsabilità dell'uomo.
+  </p>
+
+  <div class="author-facts">
+   <div class="fact">
+    <strong>1901</strong>
+    <span>NASCE A MODICA</span>
+   </div>
+   <div class="fact">
+    <strong>1946</strong>
+    <span>GIORNO DOPO GIORNO</span>
+   </div>
+   <div class="fact">
+    <strong>1959</strong>
+    <span>PREMIO NOBEL</span>
+   </div>
+   <div class="fact">
+    <strong>1968</strong>
+    <span>MUORE A NAPOLI</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- POESIA -->
+
+<section class="poem fade">
+ <div class="poem-inner">
+  <div class="section-label">02 / L'OPERA</div>
+  <h2 class="section-title">Uomo del mio tempo.</h2>
+
+  <p class="section-intro" style="margin:auto">
+   Una poesia nata dalle macerie della guerra.
+   Un'accusa alla violenza che continua a ripetersi
+   anche quando l'umanità crede di essere diventata moderna.
+  </p>
+
+  <div class="poem-card">
+   <small>IL CUORE DELLA POESIA</small>
+   <p>
+    L'uomo cambia epoca,<br>
+    costruisce strumenti nuovi,<br>
+    ma continua a portare<br>
+    dentro di sé la guerra.
+   </p>
+   <small>RIFLESSIONE ORIGINALE ISPIRATA ALL'OPERA</small>
+  </div>
+
+  <button class="reveal-button" onclick="showMeaning()">
+   SCOPRI IL SIGNIFICATO →
+  </button>
+
+  <p id="meaning" style="display:none;color:#c9b6a8;line-height:1.9;margin:30px auto;max-width:650px">
+   Quasimodo denuncia la contraddizione dell'uomo moderno:
+   la civiltà ha sviluppato conoscenze e strumenti straordinari,
+   ma non è riuscita a eliminare la violenza.
+   Il progresso tecnico non coincide necessariamente
+   con il progresso morale.
+  </p>
+ </div>
+</section>
+
+<!-- ANALISI -->
+
+<section class="fade">
+ <div class="section-label">03 / DENTRO LA POESIA</div>
+ <h2 class="section-title">Tre chiavi<br>di lettura.</h2>
+ <p class="section-intro">
+  Esplora i concetti fondamentali per comprendere
+  il messaggio di Quasimodo.
+ </p>
+
+ <div class="analysis-grid">
+
+  <div class="analysis-card" onclick="toggleCard(this)">
+   <div class="number">01 / IL TEMPO</div>
+   <h3>La storia si ripete.</h3>
+   <p>Il passato non è davvero scomparso.</p>
+   <div class="extra">
+    L'uomo moderno continua a ripetere comportamenti
+    distruttivi che sembravano appartenere a un passato
+    lontano. La storia diventa un avvertimento.
+   </div>
+  </div>
+
+  <div class="analysis-card" onclick="toggleCard(this)">
+   <div class="number">02 / IL PROGRESSO</div>
+   <h3>La civiltà non basta.</h3>
+   <p>La tecnologia non rende automaticamente migliori.</p>
+   <div class="extra">
+    Le conoscenze scientifiche possono migliorare
+    la vita, ma possono anche essere utilizzate
+    per aumentare la capacità di distruzione.
+   </div>
+  </div>
+
+  <div class="analysis-card" onclick="toggleCard(this)">
+   <div class="number">03 / LA RESPONSABILITÀ</div>
+   <h3>La scelta è umana.</h3>
+   <p>Il futuro dipende dalle nostre azioni.</p>
+   <div class="extra">
+    La poesia invita a riconoscere la responsabilità
+    dell'essere umano. Non basta ricordare la guerra:
+    bisogna imparare a impedirne il ritorno.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- CONFRONTO -->
+
+<section class="duality fade">
+ <div class="section-label">04 / IL PARADOSSO</div>
+ <h2 class="section-title">È cambiato<br>l'uomo?</h2>
+
+ <p class="section-intro">
+  Seleziona una delle due epoche.
+  Osserva cosa cambia e cosa rimane uguale.
+ </p>
+
+ <div class="duality-controls">
+  <button id="oldBtn" class="active" onclick="changeEra('old')">
+   L'UOMO ANTICO
+  </button>
+  <button id="newBtn" onclick="changeEra('new')">
+   L'UOMO MODERNO
+  </button>
+ </div>
+
+ <div class="duality-display">
+  <div class="duality-image" id="eraImage"></div>
+
+  <div class="duality-text">
+   <div class="mini-label" id="eraLabel">LE ORIGINI</div>
+   <h3 id="eraTitle">La lotta per sopravvivere.</h3>
+   <p id="eraDescription">
+    L'essere umano delle origini affrontava un mondo
+    ostile. La violenza era legata anche alla necessità
+    di sopravvivere e difendersi.
+   </p>
+   <p id="eraConclusion">
+    Gli strumenti erano diversi. La capacità di ferire
+    un altro essere umano esisteva già.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- COLLEGAMENTI -->
+
+<section class="bridge fade">
+ <div class="section-label">05 / OLTRE LA LETTERATURA</div>
+ <h2 class="section-title">Una poesia.<br>Cinque prospettive.</h2>
+
+ <p class="section-intro">
+  Il pensiero di Quasimodo non appartiene soltanto
+  alla letteratura. La sua denuncia può essere
+  osservata attraverso tutte le discipline del progetto.
+  Seleziona una materia per esplorare il collegamento.
+ </p>
+
+ <div class="bridge-grid">
+
+  <div class="bridge-card" onclick="toggleBridge(this)">
+   <div class="subject">STORIA / VIETNAM</div>
+   <h3>La guerra non è finita.</h3>
+   <p>
+    Dalla Seconda guerra mondiale al Vietnam:
+    il progresso tecnologico non ha eliminato
+    la violenza.
+   </p>
+   <div class="bridge-more">
+    Il conflitto vietnamita dimostra come la tecnologia,
+    la ricerca e l'organizzazione militare possano essere
+    utilizzate per amplificare la distruzione.
+    <br><br>
+    <a href="vietnam.html" style="color:#d58c7d">
+     ESPLORA LA GUERRA DEL VIETNAM →
+    </a>
+   </div>
+  </div>
+
+  <div class="bridge-card" onclick="toggleBridge(this)">
+   <div class="subject">INGLESE / SECOND WORLD WAR</div>
+   <h3>La memoria della distruzione.</h3>
+   <p>
+    La Seconda guerra mondiale e le conseguenze
+    della violenza sulla società.
+   </p>
+   <div class="bridge-more">
+    Quasimodo scrive nel dopoguerra, quando le
+    conseguenze del conflitto sono ancora evidenti.
+    La letteratura diventa uno strumento per ricordare
+    e interrogare la coscienza collettiva.
+   </div>
+  </div>
+
+  <div class="bridge-card" onclick="toggleBridge(this)">
+   <div class="subject">SCIENZE ALIMENTARI / SOPRAVVIVENZA</div>
+   <h3>Quando la guerra entra a tavola.</h3>
+   <p>
+    Fame, razionamento e privazioni:
+    la guerra non distrugge soltanto le città,
+    ma anche la vita quotidiana.
+   </p>
+   <div class="bridge-more">
+    Le guerre mondiali modificarono profondamente
+    l'alimentazione dei soldati e dei civili.
+    Il cibo, da bisogno quotidiano, diventò una risorsa
+    da razionare e difendere.
+   </div>
+  </div>
+
+  <div class="bridge-card" onclick="toggleBridge(this)">
+   <div class="subject">SCIENZE MOTORIE / IL CORPO</div>
+   <h3>Il corpo come strumento.</h3>
+   <p>
+    L'addestramento fisico e la preparazione
+    dell'essere umano alla guerra.
+   </p>
+   <div class="bridge-more">
+    La ginnastica premilitare mostra come il corpo
+    sia stato preparato per rispondere alle esigenze
+    militari. Il contrasto è con una concezione
+    dell'attività fisica orientata alla salute e al benessere.
+   </div>
+  </div>
+
+  <div class="bridge-card">
+   <div class="subject">ECONOMIA / COSTRUIRE LA PACE</div>
+   <h3>Imparare a collaborare.</h3>
+   <p>
+    Dalla distruzione alla cooperazione:
+    il tentativo di costruire strumenti
+    internazionali per evitare nuovi conflitti.
+   </p>
+   <div class="bridge-more">
+    ONU, Unione Europea e cooperazione internazionale
+    rappresentano tentativi concreti di affrontare
+    i conflitti attraverso regole, dialogo e collaborazione.
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- DOMANDA FINALE -->
+
+<section class="question fade">
+ <div class="section-label">06 / TOCCA A TE</div>
+
+ <h2>Il progresso rende davvero l'uomo migliore?</h2>
+
+ <p class="section-intro" style="text-align:center">
+  Dopo aver attraversato questa esperienza,
+  scegli la risposta che più rappresenta il tuo pensiero.
+ </p>
+
+ <div class="answers">
+  <button onclick="answer(this,'Il progresso offre possibilità straordinarie, ma senza responsabilità può diventare uno strumento di distruzione.')">
+   SÌ, MA NON BASTA.
+  </button>
+
+  <button onclick="answer(this,'Il progresso tecnologico non garantisce quello morale. L'uomo deve imparare a scegliere come utilizzare ciò che costruisce.')">
+   NON NECESSARIAMENTE.
+  </button>
+
+  <button onclick="answer(this,'Il vero progresso deve essere misurato anche dalla capacità di proteggere la vita e costruire la pace.')">
+   SOLO SE IMPARIAMO.
+  </button>
+ </div>
+
+ <p id="answer-result"></p>
+
+ <div style="margin-top:70px;color:#bba47b;font-size:13px;letter-spacing:2px">
+  RICORDARE È IL PRIMO PASSO.
+  NON RIPETERE È LA RESPONSABILITÀ.
+ </div>
+</section>
+
+<footer>
+ <span>ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA</span>
+ <span>ARCHIVIO / LETTERATURA</span>
+ <a href="index.html">TORNA ALL'INIZIO ↑</a>
+</footer>
+
+<script>
+function showMeaning(){
+ const el=document.getElementById("meaning");
+ el.style.display=el.style.display==="none"?"block":"none";
+}
+
+function toggleCard(card){
+ card.classList.toggle("active");
+}
+
+function toggleBridge(card){
+ card.classList.toggle("active");
+}
+
+function changeEra(era){
+ const oldBtn=document.getElementById("oldBtn");
+ const newBtn=document.getElementById("newBtn");
+ const image=document.getElementById("eraImage");
+
+ oldBtn.classList.toggle("active",era==="old");
+ newBtn.classList.toggle("active",era==="new");
+
+ if(era==="old"){
+  image.classList.remove("modern");
+  document.getElementById("eraLabel").textContent="LE ORIGINI";
+  document.getElementById("eraTitle").textContent="La lotta per sopravvivere.";
+  document.getElementById("eraDescription").textContent=
+   "L'essere umano delle origini affrontava un mondo ostile. La violenza era legata anche alla necessità di sopravvivere e difendersi.";
+  document.getElementById("eraConclusion").textContent=
+   "Gli strumenti erano diversi. La capacità di ferire un altro essere umano esisteva già.";
+ }else{
+  image.classList.add("modern");
+  document.getElementById("eraLabel").textContent="L'ETÀ MODERNA";
+  document.getElementById("eraTitle").textContent="Il potere di distruggere.";
+  document.getElementById("eraDescription").textContent=
+   "L'uomo moderno possiede conoscenze scientifiche e tecnologie straordinarie, ma può utilizzarle anche per moltiplicare la capacità distruttiva della guerra.";
+  document.getElementById("eraConclusion").textContent=
+   "Gli strumenti sono cambiati radicalmente. La domanda di Quasimodo rimane: è cambiato anche l'uomo?";
+ }
+}
+
+function answer(button,message){
+ document.querySelectorAll(".answers button").forEach(b=>{
+  b.classList.remove("selected");
+ });
+ button.classList.add("selected");
+ document.getElementById("answer-result").textContent=message;
+}
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const percentage=max>0?(window.scrollY/max)*100:0;
+ document.getElementById("progress").style.width=percentage+"%";
+});
+</script>
+
+</body>
+</html>
