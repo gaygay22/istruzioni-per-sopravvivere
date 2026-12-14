@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Vietnam | Archivio storico</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#111;
+ color:#eeeae2;
+ font-family:Georgia,serif;
+ line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+header{
+ position:sticky;top:0;z-index:10;
+ background:rgba(17,17,17,.96);
+ border-bottom:1px solid #393634;
+ padding:17px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+}
+.logo{
+ font: bold 11px Arial;
+ letter-spacing:2px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{
+ font:10px Arial;
+ letter-spacing:1px;
+ color:#aaa49a;
+ text-transform:uppercase;
+}
+nav a:hover{color:#d66b61}
+
+.hero{
+ min-height:440px;
+ padding:100px 9%;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.25)),
+ url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85")
+ center/cover;
+}
+.eyebrow{
+ font:11px Arial;
+ color:#d66b61;
+ letter-spacing:3px;
+}
+h1{
+ font-size:clamp(43px,8vw,85px);
+ font-weight:normal;
+ line-height:1.05;
+ margin:20px 0;
+}
+.hero p{max-width:570px;color:#ddd}
+
+.intro{
+ padding:65px 9%;
+ background:#191817;
+}
+.intro h2,.chapter h2{
+ font-size:clamp(30px,5vw,52px);
+ font-weight:normal;
+ line-height:1.15;
+}
+.intro p{max-width:750px;color:#aaa49a}
+
+.index{
+ padding:65px 9%;
+}
+.index-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px;
+ margin-top:30px;
+}
+.index-card{
+ background:#1b1b1b;
+ border:1px solid #393634;
+ padding:20px;
+ transition:.2s;
+}
+.index-card:hover{
+ border-color:#a93630;
+ transform:translateY(-3px);
+}
+.index-card small{
+ color:#c45a51;
+ font:10px Arial;
+ letter-spacing:2px;
+}
+.index-card h3{font-size:20px;font-weight:normal}
+.index-card span{
+ color:#aaa49a;
+ font:10px Arial;
+ letter-spacing:1px;
+}
+
+.chapter{
+ padding:85px 9%;
+ border-top:1px solid #393634;
+ scroll-margin-top:70px;
+}
+.chapter:nth-of-type(even){background:#191817}
+.chapter-top{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.chapter-number{
+ font:11px Arial;
+ letter-spacing:3px;
+ color:#c45a51;
+}
+.chapter h2{margin:15px 0 25px}
+.image-placeholder{
+ width:100%;
+ height:300px;
+ margin:25px 0;
+ background:
+ linear-gradient(120deg,#292622,#464139,#1d211d);
+ border:1px solid #48433c;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:#c3b9aa;
+ font:11px Arial;
+ letter-spacing:2px;
+}
+.content-layout{
+ display:grid;
+ grid-template-columns:2fr 1fr;
+ gap:35px;
+ margin-top:35px;
+}
+.content-box{
+ background:#202020;
+ border:1px solid #393634;
+ padding:25px;
+ min-height:150px;
+}
+.content-box h3{
+ font-size:21px;
+ font-weight:normal;
+ margin-top:0;
+}
+.content-box p{
+ color:#aaa49a;
+ font-size:14px;
+}
+.placeholder{
+ color:#777;
+ font-style:italic;
+}
+.back{
+ display:inline-block;
+ margin-top:30px;
+ color:#d66b61;
+ font:11px Arial;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+footer{
+ padding:40px 9%;
+ border-top:1px solid #393634;
+ color:#888;
+ font:11px Arial;
+ letter-spacing:1px;
+}
+@media(max-width:650px){
+ header{align-items:flex-start;flex-direction:column}
+ nav{gap:12px}
+ .hero{padding:75px 7%;min-height:380px}
+ .intro,.index,.chapter{padding:55px 7%}
+ .content-layout{grid-template-columns:1fr}
+ .image-placeholder{height:210px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a class="logo" href="index.html">ARCHIVIO / 2026</a>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="mappa.html">Cartina</a>
+  <a href="#capitoli">Capitoli</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">DOSSIER STORICO / 1954–1975</div>
+ <h1>Vietnam:<br>i luoghi della guerra.</h1>
+ <p>
+ Un percorso di approfondimento geografico e storico.
+ Ogni luogo rappresenta una parte del conflitto.
+ </p>
+</section>
+
+<section class="intro">
+ <div class="eyebrow">ARCHIVIO / APPROFONDIMENTI</div>
+ <h2>Un territorio.<br>Nove capitoli.</h2>
+ <p>
+ Questa sezione raccoglie gli approfondimenti dedicati
+ alle località presenti nella cartina interattiva.
+ </p>
+</section>
+
+<section class="index" id="capitoli">
+ <div class="eyebrow">INDICE DEI LUOGHI</div>
+ <h2>Esplora i capitoli.</h2>
+
+ <div class="index-grid">
+  <a class="index-card" href="#hanoi">
+   <small>01 / CAPITOLO</small><h3>Hanoi</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#dienbienphu">
+   <small>02 / CAPITOLO</small><h3>Dien Bien Phu</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#parallelo">
+   <small>03 / CAPITOLO</small><h3>17° parallelo</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#khesanh">
+   <small>04 / CAPITOLO</small><h3>Khe Sanh</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#hue">
+   <small>05 / CAPITOLO</small><h3>Hue</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#danang">
+   <small>06 / CAPITOLO</small><h3>Da Nang</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#mylai">
+   <small>07 / CAPITOLO</small><h3>My Lai</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#saigon">
+   <small>08 / CAPITOLO</small><h3>Saigon</h3><span>APRI →</span>
+  </a>
+  <a class="index-card" href="#sentiero">
+   <small>09 / CAPITOLO</small><h3>Sentiero di Ho Chi Minh</h3><span>APRI →</span>
+  </a>
+ </div>
+</section>
+
+<!-- CAPITOLO 1 -->
+<section class="chapter" id="hanoi">
+ <div class="chapter-number">CAPITOLO 01 / LOCALITÀ</div>
+ <h2>Hanoi</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI HANOI</div>
+ <div class="content-layout">
+  <div class="content-box">
+   <h3>Approfondimento storico</h3>
+   <p class="placeholder">Contenuti da inserire dopo la ricerca.</p>
+  </div>
+  <div class="content-box">
+   <h3>Documentazione</h3>
+   <p class="placeholder">Fonti, documenti e riferimenti da inserire.</p>
+  </div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 2 -->
+<section class="chapter" id="dienbienphu">
+ <div class="chapter-number">CAPITOLO 02 / LOCALITÀ</div>
+ <h2>Dien Bien Phu</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI DIEN BIEN PHU</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 3 -->
+<section class="chapter" id="parallelo">
+ <div class="chapter-number">CAPITOLO 03 / LOCALITÀ</div>
+ <h2>Il 17° parallelo</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DELLA LINEA DI DEMARCAZIONE</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 4 -->
+<section class="chapter" id="khesanh">
+ <div class="chapter-number">CAPITOLO 04 / LOCALITÀ</div>
+ <h2>Khe Sanh</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI KHE SANH</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 5 -->
+<section class="chapter" id="hue">
+ <div class="chapter-number">CAPITOLO 05 / LOCALITÀ</div>
+ <h2>Hue</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI HUE</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 6 -->
+<section class="chapter" id="danang">
+ <div class="chapter-number">CAPITOLO 06 / LOCALITÀ</div>
+ <h2>Da Nang</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI DA NANG</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 7 -->
+<section class="chapter" id="mylai">
+ <div class="chapter-number">CAPITOLO 07 / LOCALITÀ</div>
+ <h2>My Lai</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI MY LAI</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 8 -->
+<section class="chapter" id="saigon">
+ <div class="chapter-number">CAPITOLO 08 / LOCALITÀ</div>
+ <h2>Saigon</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DI SAIGON</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<!-- CAPITOLO 9 -->
+<section class="chapter" id="sentiero">
+ <div class="chapter-number">CAPITOLO 09 / LOCALITÀ</div>
+ <h2>Il sentiero di Ho Chi Minh</h2>
+ <div class="image-placeholder">IMMAGINE STORICA DEL SENTIERO</div>
+ <div class="content-layout">
+  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
+  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+ </div>
+ <a class="back" href="mappa.html">← Torna alla cartina</a>
+</section>
+
+<footer>
+ ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA<br><br>
+ MAPPE PER COSTRUIRE LA PACE · ARCHIVIO STORICO
+</footer>
+
+</body>
+</html>
