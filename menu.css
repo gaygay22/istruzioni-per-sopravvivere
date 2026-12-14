@@ -1,0 +1,127 @@
+
+/* MENU LATERALE - MUSEO DIGITALE */
+
+#museum-menu-button {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  z-index: 10001;
+  background: #171717;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 12px 16px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+#museum-menu-button:hover {
+  background: #8d2424;
+  border-color: #8d2424;
+}
+
+#museum-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  z-index: 10002;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+}
+
+#museum-menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#museum-side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(340px, 85vw);
+  background: #111;
+  color: #eee;
+  z-index: 10003;
+  transform: translateX(-105%);
+  transition: transform .35s ease;
+  padding: 35px 25px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-right: 1px solid #444;
+  font-family: Arial, sans-serif;
+}
+
+#museum-side-menu.open {
+  transform: translateX(0);
+}
+
+#museum-side-menu .menu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+#museum-side-menu .menu-title {
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+#museum-side-menu .menu-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+#museum-side-menu .menu-label {
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 22px 0 12px;
+}
+
+#museum-side-menu a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  padding: 12px 10px;
+  margin: 3px 0;
+  border-left: 2px solid transparent;
+  font-size: 14px;
+  transition: .2s;
+}
+
+#museum-side-menu a:hover,
+#museum-side-menu a.active {
+  background: #222;
+  color: white;
+  border-left-color: #a52b2b;
+}
+
+#museum-side-menu a.active {
+  font-weight: bold;
+}
+
+#museum-side-menu .menu-home {
+  color: #d78a8a;
+}
+
+body.menu-is-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  #museum-menu-button {
+    top: 12px;
+    left: 12px;
+    padding: 10px 13px;
+  }
+}
