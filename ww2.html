@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SECOND WORLD WAR | Digital Archive</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root{
+  --bg:#101010;
+  --panel:#191919;
+  --panel2:#202020;
+  --text:#e9e5dc;
+  --muted:#99948b;
+  --red:#9f2929;
+  --line:#393632;
+  --gold:#b39a70;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--red);color:white}
+
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 6%;
+  background:rgba(12,12,12,.92);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.logo{
+  font-family:"DM Mono",monospace;
+  font-size:12px;letter-spacing:3px;color:var(--gold);
+}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{
+  font-size:10px;letter-spacing:1.5px;
+  color:var(--muted);transition:.3s;
+}
+.navlinks a:hover{color:white}
+.menu-button{
+  display:none;background:none;border:1px solid var(--line);
+  color:white;padding:7px 12px;cursor:pointer;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;align-items:flex-end;
+  padding:150px 9% 90px;
+  position:relative;overflow:hidden;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.45)),
+  linear-gradient(0deg,#101010 0%,transparent 65%),
+  url("https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content{max-width:850px;position:relative;z-index:2}
+.eyebrow{
+  font-family:"DM Mono",monospace;
+  font-size:11px;letter-spacing:4px;
+  color:var(--gold);text-transform:uppercase;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(55px,10vw,125px);
+  line-height:.95;margin:25px 0;
+  font-weight:500;
+}
+.hero h1 span{color:#a52c2c}
+.hero p{max-width:570px;color:#c1bdb5;font-size:15px}
+.cta{
+  display:inline-block;margin-top:35px;
+  padding:15px 25px;border:1px solid #a52c2c;
+  font-size:10px;letter-spacing:2px;
+  transition:.3s;
+}
+.cta:hover{background:var(--red)}
+
+section{padding:105px 9%;scroll-margin-top:70px}
+.section-top{margin-bottom:45px}
+.number{
+  color:var(--red);font-family:"DM Mono",monospace;
+  font-size:11px;letter-spacing:3px;
+}
+h2{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(35px,5vw,58px);
+  font-weight:500;line-height:1.1;margin-top:12px;
+}
+.intro{color:var(--muted);max-width:650px;margin-top:15px;font-size:14px}
+.divider{height:1px;background:var(--line);margin:35px 0}
+
+/* TIMELINE */
+.timeline{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:10px;margin-top:40px;
+}
+.time-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:22px 15px;cursor:pointer;text-align:left;
+  color:var(--text);transition:.3s;min-height:145px;
+}
+.time-card:hover,.time-card.active{
+  border-color:var(--red);background:#241919;
+  transform:translateY(-4px);
+}
+.time-card strong{
+  display:block;font-family:"Playfair Display",serif;
+  font-size:27px;color:var(--gold);margin-bottom:12px;
+}
+.time-card span{font-size:11px;color:var(--muted)}
+.detail-panel{
+  display:none;margin-top:15px;padding:25px;
+  background:var(--panel2);border-left:3px solid var(--red);
+}
+.detail-panel.show{display:block;animation:fade .35s}
+.detail-panel h3{font-family:"Playfair Display",serif;font-size:25px;margin-bottom:8px}
+.detail-panel p{color:var(--muted);font-size:13px}
+
+/* MAP */
+.map-layout{
+  display:grid;grid-template-columns:1fr 280px;
+  gap:20px;margin-top:35px;
+}
+#warMap{
+  height:490px;background:#242424;
+  border:1px solid var(--line);z-index:1;
+}
+.map-info{
+  background:var(--panel);border:1px solid var(--line);
+  padding:25px;
+}
+.map-info h3{font-family:"Playfair Display",serif;font-size:25px}
+.map-info p{font-size:12px;color:var(--muted);margin-top:12px}
+.map-info .hint{font-family:"DM Mono",monospace;color:var(--gold);font-size:10px;letter-spacing:1px}
+.map-link{
+  display:inline-block;margin-top:25px;color:var(--gold);
+  font-size:10px;letter-spacing:1px;border-bottom:1px solid var(--gold);
+}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#191919;color:#eee}
+.leaflet-popup-content a{color:#c58d65}
+
+/* LIFE TABS */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:35px 0 20px}
+.tab{
+  border:1px solid var(--line);background:transparent;
+  color:var(--muted);padding:13px 20px;
+  font-size:10px;letter-spacing:1.5px;cursor:pointer;
+}
+.tab.active,.tab:hover{background:var(--red);border-color:var(--red);color:white}
+.tab-content{
+  display:none;background:var(--panel);
+  border:1px solid var(--line);padding:35px;
+  min-height:180px;
+}
+.tab-content.active{display:block;animation:fade .35s}
+.tab-content h3{font-family:"Playfair Display",serif;font-size:30px}
+.tab-content p{color:var(--muted);font-size:13px;margin-top:12px}
+
+/* CARDS */
+.cards{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:18px;margin-top:35px;
+}
+.info-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:30px;cursor:pointer;transition:.3s;
+}
+.info-card:hover{border-color:var(--red);transform:translateY(-3px)}
+.info-card .symbol{font-size:25px;color:var(--red)}
+.info-card h3{font-family:"Playfair Display",serif;font-size:27px;margin:12px 0}
+.info-card p{color:var(--muted);font-size:12px}
+.card-more{display:none;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);color:#c9c1b4;font-size:13px}
+.info-card.open .card-more{display:block}
+
+/* END */
+.end{
+  text-align:center;
+  background:linear-gradient(180deg,#101010,#211515);
+}
+.end h2{max-width:800px;margin:20px auto}
+.end p{color:var(--muted);max-width:650px;margin:20px auto;font-size:14px}
+.question{
+  margin:40px auto 0;max-width:650px;
+  padding:30px;border:1px solid var(--line);
+  background:var(--panel);
+}
+.question button{
+  margin:8px;padding:12px 18px;
+  border:1px solid var(--line);background:transparent;
+  color:var(--text);cursor:pointer;font-size:12px;
+}
+.question button:hover{background:var(--red)}
+#reflection{color:var(--gold);margin-top:20px;min-height:30px}
+
+footer{
+  padding:35px 9%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;
+  color:var(--muted);font-size:10px;letter-spacing:1px;
+}
+footer a{color:var(--gold)}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+  .timeline{grid-template-columns:repeat(3,1fr)}
+  .map-layout{grid-template-columns:1fr}
+  .map-info{min-height:150px}
+}
+@media(max-width:600px){
+  nav{padding:15px 5%}
+  .menu-button{display:block}
+  .navlinks{
+    display:none;position:absolute;top:60px;left:0;width:100%;
+    padding:20px;background:#111;flex-direction:column;align-items:flex-start;
+  }
+  .navlinks.open{display:flex}
+  .hero{padding:130px 7% 75px}
+  section{padding:75px 7%}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  #warMap{height:380px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="index.html">WAR / MEMORY / PEACE</a>
+  <button class="menu-button" onclick="toggleMenu()">MENU</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#timeline">TIMELINE</a>
+    <a href="#map">MAP</a>
+    <a href="#life">LIFE</a>
+    <a href="#propaganda">PROPAGANDA</a>
+    <a href="#end">REFLECTION</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">1939 — 1945 / HISTORICAL ARCHIVE</div>
+    <h1>THE SECOND<br>WORLD <span>WAR.</span></h1>
+    <p>
+      A digital journey through one of the most significant
+      conflicts in human history.
+    </p>
+    <a href="#timeline" class="cta">ENTER THE EXHIBITION →</a>
+  </div>
+</header>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-top reveal">
+    <div class="number">01 / CHRONOLOGY</div>
+    <h2>The Timeline</h2>
+    <p class="intro">Explore the main stages of the conflict. Select a year to open its dedicated section.</p>
+  </div>
+
+  <div class="timeline reveal">
+    <button class="time-card" onclick="showTime(0,this)">
+      <strong>1939</strong><span>THE BEGINNING</span>
+    </button>
+    <button class="time-card" onclick="showTime(1,this)">
+      <strong>1940</strong><span>THE WAR EXPANDS</span>
+    </button>
+    <button class="time-card" onclick="showTime(2,this)">
+      <strong>1941</strong><span>GLOBAL CONFLICT</span>
+    </button>
+    <button class="time-card" onclick="showTime(3,this)">
+      <strong>1942–43</strong><span>TURNING POINTS</span>
+    </button>
+    <button class="time-card" onclick="showTime(4,this)">
+      <strong>1944</strong><span>LIBERATION</span>
+    </button>
+    <button class="time-card" onclick="showTime(5,this)">
+      <strong>1945</strong><span>THE END</span>
+    </button>
+  </div>
+
+  <div class="detail-panel" id="timePanel">
+    <h3 id="timeTitle">Select a year</h3>
+    <p id="timeText">The historical information for this section will be added here.</p>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map" style="background:#151515">
+  <div class="section-top reveal">
+    <div class="number">02 / GEOGRAPHY</div>
+    <h2>The Interactive Map</h2>
+    <p class="intro">Explore the geographical areas connected to the conflict. Select a marker to open its information panel.</p>
+  </div>
+
+  <div class="map-layout reveal">
+    <div id="warMap"></div>
+    <div class="map-info">
+      <div class="hint">INTERACTIVE ATLAS</div>
+      <h3 id="mapTitle">Explore the map</h3>
+      <p id="mapText">Select one of the markers on the map to display the corresponding information.</p>
+      <a href="#mapDetails" class="map-link">GO TO THE SECTION ↓</a>
+    </div>
+  </div>
+
+  <div id="mapDetails" class="detail-panel">
+    <h3>Geographical archive</h3>
+    <p>Dedicated historical information and images for each location will be added here.</p>
+  </div>
+</section>
+
+<!-- LIFE DURING WAR -->
+<section id="life">
+  <div class="section-top reveal">
+    <div class="number">03 / HUMAN STORIES</div>
+    <h2>Life During the War</h2>
+    <p class="intro">The conflict experienced through different human perspectives.</p>
+  </div>
+
+  <div class="tabs reveal">
+    <button class="tab active" onclick="openTab('soldier',this)">A SOLDIER'S LIFE</button>
+    <button class="tab" onclick="openTab('civilian',this)">CIVILIAN LIFE</button>
+    <button class="tab" onclick="openTab('children',this)">CHILDREN</button>
+  </div>
+
+  <div id="soldier" class="tab-content active">
+    <h3>A Soldier's Life</h3>
+    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
+  </div>
+  <div id="civilian" class="tab-content">
+    <h3>A Civilian's Life</h3>
+    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
+  </div>
+  <div id="children" class="tab-content">
+    <h3>Children During the War</h3>
+    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
+  </div>
+</section>
+
+<!-- PROPAGANDA AND RESISTANCE -->
+<section id="propaganda" style="background:#151515">
+  <div class="section-top reveal">
+    <div class="number">04 / IDEAS AND RESISTANCE</div>
+    <h2>Propaganda & Resistance</h2>
+    <p class="intro">Two different ways in which people and governments influenced the course of the conflict.</p>
+  </div>
+
+  <div class="cards reveal">
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">01</div>
+      <h3>Propaganda</h3>
+      <p>Posters, communication and mass persuasion.</p>
+      <div class="card-more">
+        <p>Dedicated space for historical documents, posters, images and analysis.</p>
+      </div>
+    </article>
+
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">02</div>
+      <h3>Resistance</h3>
+      <p>People and movements opposing occupation and oppression.</p>
+      <div class="card-more">
+        <p>Dedicated space for historical information, testimonies and documents.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- END OF WAR -->
+<section id="end">
+  <div class="section-top reveal">
+    <div class="number">05 / AFTERMATH</div>
+    <h2>The End of the War</h2>
+    <p class="intro">A dedicated section for the consequences of the conflict and the new international order.</p>
+  </div>
+
+  <div class="cards reveal">
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">01</div>
+      <h3>Destruction & Loss</h3>
+      <p>Human, social and material consequences.</p>
+      <div class="card-more">Historical information and documents will be added here.</div>
+    </article>
+
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">02</div>
+      <h3>Reconstruction</h3>
+      <p>The challenge of rebuilding societies.</p>
+      <div class="card-more">Historical information and documents will be added here.</div>
+    </article>
+
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">03</div>
+      <h3>The United Nations</h3>
+      <p>International cooperation and the search for peace.</p>
+      <div class="card-more">Historical information and documents will be added here.</div>
+    </article>
+
+    <article class="info-card" onclick="this.classList.toggle('open')">
+      <div class="symbol">04</div>
+      <h3>A New World</h3>
+      <p>The international balance after the conflict.</p>
+      <div class="card-more">Historical information and documents will be added here.</div>
+    </article>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="end">
+  <div class="number">06 / FINAL REFLECTION</div>
+  <h2>Has humanity really learned from history?</h2>
+  <p>
+    History is not only about remembering what happened.
+    It is also about understanding what must never happen again.
+  </p>
+
+  <div class="question">
+    <p>What is the most important lesson we should remember?</p>
+    <button onclick="reflect(0)">PEACE</button>
+    <button onclick="reflect(1)">FREEDOM</button>
+    <button onclick="reflect(2)">HUMAN DIGNITY</button>
+    <div id="reflection"></div>
+  </div>
+</section>
+
+<footer>
+  <span>THE SECOND WORLD WAR / DIGITAL ARCHIVE</span>
+  <a href="index.html">← BACK TO HOMEPAGE</a>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// MENU MOBILE
+function toggleMenu(){
+  document.getElementById("navlinks").classList.toggle("open");
+}
+
+// TIMELINE
+const times=[
+  ["1939 — The Beginning","Historical information, images and documents for this period will be added here."],
+  ["1940 — The War Expands","Historical information, images and documents for this period will be added here."],
+  ["1941 — Global Conflict","Historical information, images and documents for this period will be added here."],
+  ["1942–1943 — Turning Points","Historical information, images and documents for this period will be added here."],
+  ["1944 — Liberation","Historical information, images and documents for this period will be added here."],
+  ["1945 — The End","Historical information, images and documents for this period will be added here."]
+];
+
+function showTime(index,button){
+  document.querySelectorAll(".time-card").forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("timeTitle").textContent=times[index][0];
+  document.getElementById("timeText").textContent=times[index][1];
+  document.getElementById("timePanel").classList.add("show");
+}
+
+// INTERACTIVE MAP
+const map=L.map("warMap").setView([35,15],2);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  attribution:'&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const places=[
+  {name:"Europe",coords:[50,15],description:"Dedicated historical section for this geographical area."},
+  {name:"North Africa",coords:[28,15],description:"Dedicated historical section for this geographical area."},
+  {name:"Eastern Front",coords:[52,35],description:"Dedicated historical section for this geographical area."},
+  {name:"Pacific",coords:[10,145],description:"Dedicated historical section for this geographical area."},
+  {name:"Normandy",coords:[49.3,-0.7],description:"Dedicated historical section for this geographical area."},
+  {name:"Berlin",coords:[52.52,13.4],description:"Dedicated historical section for this geographical area."},
+  {name:"Hiroshima",coords:[34.39,132.45],description:"Dedicated historical section for this geographical area."}
+];
+
+places.forEach(place=>{
+  const marker=L.marker(place.coords).addTo(map);
+  marker.bindPopup("<strong>"+place.name+"</strong><br><a href='#mapDetails'>Explore section</a>");
+  marker.on("click",()=>{
+    document.getElementById("mapTitle").textContent=place.name;
+    document.getElementById("mapText").textContent=place.description;
+  });
+});
+
+// LIFE TABS
+function openTab(id,button){
+  document.querySelectorAll(".tab-content").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  button.classList.add("active");
+}
+
+// FINAL REFLECTION
+const reflections=[
+  "Peace is not guaranteed. It must be protected and built every day.",
+  "Freedom requires responsibility, courage and respect for others.",
+  "Every human life has value, regardless of nationality or background."
+];
+
+function reflect(index){
+  document.getElementById("reflection").textContent=reflections[index];
+}
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
