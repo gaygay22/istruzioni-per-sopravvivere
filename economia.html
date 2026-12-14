@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERNATIONAL COOPERATION | Digital Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#101010;
+  --panel:#191919;
+  --panel2:#222;
+  --text:#e9e5dc;
+  --muted:#99948b;
+  --red:#9f2929;
+  --gold:#b39a70;
+  --line:#393632;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 6%;background:rgba(12,12,12,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.logo{
+  font-family:"DM Mono",monospace;font-size:11px;
+  letter-spacing:2px;color:var(--gold);
+}
+.navlinks{display:flex;gap:22px}
+.navlinks a{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.navlinks a:hover{color:white}
+.menu{
+  display:none;background:none;border:1px solid var(--line);
+  padding:7px 12px;color:white;
+}
+.hero{
+  min-height:95vh;display:flex;align-items:flex-end;
+  padding:150px 9% 90px;position:relative;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
+  linear-gradient(0deg,#101010,transparent 65%),
+  url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content{max-width:850px}
+.eyebrow,.number,.micro{
+  font-family:"DM Mono",monospace;
+  color:var(--gold);font-size:10px;letter-spacing:3px;
+}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+.hero h1{
+  font-size:clamp(50px,9vw,112px);
+  line-height:.98;margin:25px 0;
+}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:580px;color:#c1bdb5;font-size:14px}
+.cta{
+  display:inline-block;margin-top:35px;padding:14px 23px;
+  border:1px solid var(--red);font-size:10px;letter-spacing:2px;
+  transition:.3s;
+}
+.cta:hover{background:var(--red)}
+section{padding:100px 9%;scroll-margin-top:70px}
+.section-head{margin-bottom:40px}
+.number{color:var(--red)}
+h2{font-size:clamp(36px,5vw,58px);line-height:1.1;margin-top:10px}
+.intro{color:var(--muted);max-width:680px;margin-top:14px;font-size:13px}
+.divider{height:1px;background:var(--line);margin:30px 0}
+
+/* LAW */
+.law-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:35px;
+}
+.law-card{
+  min-height:190px;background:var(--panel);
+  border:1px solid var(--line);padding:25px;
+  cursor:pointer;transition:.3s;
+}
+.law-card:hover,.law-card.active{
+  border-color:var(--red);transform:translateY(-4px);
+}
+.law-card strong{
+  display:block;font-family:"Playfair Display",serif;
+  font-size:25px;margin:12px 0;
+}
+.law-card p{font-size:12px;color:var(--muted)}
+.law-detail{
+  display:none;margin-top:18px;padding:25px;
+  background:var(--panel2);border-left:3px solid var(--red);
+}
+.law-detail.show{display:block;animation:fade .3s}
+.law-detail h3{font-size:25px}
+.law-detail p{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* ORGANIZATIONS */
+.organizations{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:20px;margin-top:35px;
+}
+.org-card{
+  min-height:320px;padding:30px;
+  border:1px solid var(--line);background:var(--panel);
+  position:relative;overflow:hidden;
+  cursor:pointer;transition:.3s;
+}
+.org-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.org-symbol{
+  font-family:"Playfair Display",serif;
+  font-size:65px;color:var(--red);line-height:1;
+}
+.org-card h3{font-size:32px;margin:20px 0 8px}
+.org-card p{font-size:12px;color:var(--muted)}
+.org-more{
+  display:none;margin-top:20px;padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:13px;color:#c9c1b4;
+}
+.org-card.open .org-more{display:block}
+.org-card .hint{
+  position:absolute;bottom:22px;right:25px;
+  color:var(--gold);font:10px "DM Mono",monospace;
+  letter-spacing:1px;
+}
+
+/* COOPERATION */
+.comparison{
+  margin-top:35px;border:1px solid var(--line);
+  background:var(--panel);
+}
+.compare-buttons{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.compare-buttons button{
+  flex:1;padding:20px 12px;background:none;
+  color:var(--muted);border:0;cursor:pointer;
+  font-size:10px;letter-spacing:1px;
+}
+.compare-buttons button.active{
+  background:#29201c;color:var(--gold);
+  box-shadow:inset 0 -2px var(--red);
+}
+.compare-content{padding:35px;min-height:180px}
+.compare-content h3{font-size:30px}
+.compare-content p{color:var(--muted);font-size:13px;margin-top:12px}
+
+/* FINAL */
+.final{
+  text-align:center;
+  background:linear-gradient(180deg,#101010,#211515);
+}
+.final h2{max-width:800px;margin:20px auto}
+.final p{max-width:650px;margin:15px auto;color:var(--muted);font-size:13px}
+.question{
+  max-width:650px;margin:40px auto 0;
+  background:var(--panel);border:1px solid var(--line);padding:30px;
+}
+.question button{
+  margin:8px;padding:12px 18px;
+  background:transparent;border:1px solid var(--line);
+  color:white;cursor:pointer;font-size:11px;
+}
+.question button:hover{background:var(--red)}
+#answer{margin-top:20px;color:var(--gold);min-height:30px}
+footer{
+  padding:30px 9%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:10px;letter-spacing:1px;
+}
+footer a{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+@media(max-width:750px){
+  .law-grid{grid-template-columns:1fr}
+  .organizations{grid-template-columns:1fr}
+  .navlinks{
+    display:none;position:absolute;top:60px;left:0;
+    width:100%;background:#111;padding:20px;
+    flex-direction:column;
+  }
+  .navlinks.open{display:flex}
+  .menu{display:block}
+  section{padding:75px 7%}
+  .hero{padding:130px 7% 75px}
+  footer{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="index.html">WAR / MEMORY / PEACE</a>
+  <button class="menu" onclick="toggleMenu()">MENU</button>
+  <div class="navlinks" id="navlinks">
+    <a href="#law">INTERNATIONAL LAW</a>
+    <a href="#organizations">ORGANIZATIONS</a>
+    <a href="#cooperation">COOPERATION</a>
+    <a href="#reflection">REFLECTION</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">INTERNATIONAL RELATIONS / PEACE / COOPERATION</div>
+    <h1>BUILDING<br>A <span>NEW</span><br>WORLD.</h1>
+    <p>
+      Beyond borders and conflicts: the institutions,
+      agreements and ideas created to build a more peaceful world.
+    </p>
+    <a href="#law" class="cta">ENTER THE ARCHIVE →</a>
+  </div>
+</header>
+
+<!-- INTERNATIONAL LAW -->
+<section id="law">
+  <div class="section-head reveal">
+    <div class="number">01 / THE FOUNDATIONS</div>
+    <h2>International Law</h2>
+    <p class="intro">
+      An interactive introduction to the rules and principles
+      that regulate relations between states.
+    </p>
+  </div>
+
+  <div class="law-grid reveal">
+    <div class="law-card" onclick="showLaw(0,this)">
+      <div class="micro">01 / PRINCIPLES</div>
+      <strong>International Law</strong>
+      <p>Rules, principles and relations between states.</p>
+    </div>
+    <div class="law-card" onclick="showLaw(1,this)">
+      <div class="micro">02 / AGREEMENTS</div>
+      <strong>Treaties</strong>
+      <p>Agreements and commitments between countries.</p>
+    </div>
+    <div class="law-card" onclick="showLaw(2,this)">
+      <div class="micro">03 / JUSTICE</div>
+      <strong>International Justice</strong>
+      <p>Courts and the resolution of international disputes.</p>
+    </div>
+  </div>
+
+  <div class="law-detail" id="lawDetail">
+    <h3 id="lawTitle">Select a topic</h3>
+    <p id="lawText">Dedicated content will be added here.</p>
+  </div>
+</section>
+
+<!-- ORGANIZATIONS -->
+<section id="organizations" style="background:#151515">
+  <div class="section-head reveal">
+    <div class="number">02 / GLOBAL INSTITUTIONS</div>
+    <h2>International Organizations</h2>
+    <p class="intro">
+      Explore the main international organizations
+      and their role in global relations.
+    </p>
+  </div>
+
+  <div class="organizations reveal">
+    <article class="org-card" onclick="this.classList.toggle('open')">
+      <div class="org-symbol">UN</div>
+      <div class="micro">UNITED NATIONS</div>
+      <h3>The United Nations</h3>
+      <p>International cooperation and collective security.</p>
+      <div class="org-more">
+        <p>Dedicated space for the history, institutions, objectives and functioning of the UN.</p>
+      </div>
+      <div class="hint">CLICK TO EXPLORE +</div>
+    </article>
+
+    <article class="org-card" onclick="this.classList.toggle('open')">
+      <div class="org-symbol">NATO</div>
+      <div class="micro">NORTH ATLANTIC TREATY ORGANIZATION</div>
+      <h3>The NATO</h3>
+      <p>International defence and security cooperation.</p>
+      <div class="org-more">
+        <p>Dedicated space for the history, member states, principles and structure of NATO.</p>
+      </div>
+      <div class="hint">CLICK TO EXPLORE +</div>
+    </article>
+
+    <article class="org-card" onclick="this.classList.toggle('open')">
+      <div class="org-symbol">EU</div>
+      <div class="micro">EUROPEAN UNION</div>
+      <h3>The European Union</h3>
+      <p>European integration and shared institutions.</p>
+      <div class="org-more">
+        <p>Dedicated space for the history, institutions, objectives and functioning of the EU.</p>
+      </div>
+      <div class="hint">CLICK TO EXPLORE +</div>
+    </article>
+
+    <article class="org-card" onclick="this.classList.toggle('open')">
+      <div class="org-symbol">CIJ</div>
+      <div class="micro">INTERNATIONAL JUSTICE</div>
+      <h3>International Courts</h3>
+      <p>Legal mechanisms and international disputes.</p>
+      <div class="org-more">
+        <p>Dedicated space for international courts, their roles and their legal framework.</p>
+      </div>
+      <div class="hint">CLICK TO EXPLORE +</div>
+    </article>
+  </div>
+</section>
+
+<!-- COOPERATION -->
+<section id="cooperation">
+  <div class="section-head reveal">
+    <div class="number">03 / WORKING TOGETHER</div>
+    <h2>International Cooperation</h2>
+    <p class="intro">
+      Different institutions, different responsibilities:
+      explore their roles through this interactive comparison.
+    </p>
+  </div>
+
+  <div class="comparison reveal">
+    <div class="compare-buttons">
+      <button class="active" onclick="compare(0,this)">UNITED NATIONS</button>
+      <button onclick="compare(1,this)">NATO</button>
+      <button onclick="compare(2,this)">EUROPEAN UNION</button>
+    </div>
+    <div class="compare-content">
+      <div class="micro">INSTITUTIONAL PROFILE</div>
+      <h3 id="compareTitle">United Nations</h3>
+      <p id="compareText">A dedicated area for its objectives, responsibilities and international role.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection" class="final">
+  <div class="number">04 / FINAL REFLECTION</div>
+  <h2>Can international cooperation prevent future wars?</h2>
+  <p>
+    A question about the role of institutions,
+    international law and shared responsibility.
+  </p>
+
+  <div class="question">
+    <p>What is the most important foundation for lasting peace?</p>
+    <button onclick="answer(0)">DIALOGUE</button>
+    <button onclick="answer(1)">INTERNATIONAL LAW</button>
+    <button onclick="answer(2)">COOPERATION</button>
+    <div id="answer"></div>
+  </div>
+</section>
+
+<footer>
+  <span>INTERNATIONAL COOPERATION / DIGITAL ARCHIVE</span>
+  <a href="index.html">← BACK TO HOMEPAGE</a>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navlinks").classList.toggle("open");
+}
+
+// INTERNATIONAL LAW
+const lawTopics=[
+  ["International Law","Dedicated space for definitions, principles and sources of international law."],
+  ["International Treaties","Dedicated space for agreements, conventions and international commitments."],
+  ["International Justice","Dedicated space for courts, legal procedures and dispute resolution."]
+];
+
+function showLaw(index,button){
+  document.querySelectorAll(".law-card").forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("lawTitle").textContent=lawTopics[index][0];
+  document.getElementById("lawText").textContent=lawTopics[index][1];
+  document.getElementById("lawDetail").classList.add("show");
+}
+
+// INSTITUTION COMPARISON
+const comparisons=[
+  ["United Nations","Dedicated space for the purposes, institutions and role of the United Nations."],
+  ["NATO","Dedicated space for collective defence, member states and the organization of NATO."],
+  ["European Union","Dedicated space for European integration, institutions and cooperation."]
+];
+
+function compare(index,button){
+  document.querySelectorAll(".compare-buttons button").forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("compareTitle").textContent=comparisons[index][0];
+  document.getElementById("compareText").textContent=comparisons[index][1];
+}
+
+// FINAL QUESTION
+const answers=[
+  "Dialogue makes it possible to resolve disagreements without violence.",
+  "International law establishes shared rules and responsibilities.",
+  "Cooperation allows countries to face common challenges together."
+];
+
+function answer(index){
+  document.getElementById("answer").textContent=answers[index];
+}
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add("visible");
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
