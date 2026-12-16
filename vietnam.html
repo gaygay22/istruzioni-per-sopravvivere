@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -6,224 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
 <title>Vietnam | Archivio storico</title>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- background:#111;
- color:#eeeae2;
- font-family:Georgia,serif;
- line-height:1.7;
-}
+body{margin:0;background:#111;color:#eeeae2;font-family:Georgia,serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
-header{
- position:sticky;top:0;z-index:10;
- background:rgba(17,17,17,.96);
- border-bottom:1px solid #393634;
- padding:17px 7%;
- display:flex;justify-content:space-between;
- align-items:center;gap:15px;
-}
-.logo{
- font: bold 11px Arial;
- letter-spacing:2px;
-}
+header{position:sticky;top:0;z-index:10;background:rgba(17,17,17,.96);border-bottom:1px solid #393634;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font:bold 11px Arial;letter-spacing:2px}
 nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{
- font:10px Arial;
- letter-spacing:1px;
- color:#aaa49a;
- text-transform:uppercase;
-}
+nav a{font:10px Arial;letter-spacing:1px;color:#aaa49a;text-transform:uppercase}
 nav a:hover{color:#d66b61}
-
-.hero{
- min-height:440px;
- padding:100px 9%;
- display:flex;
- flex-direction:column;
- justify-content:center;
- background:
- linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.25)),
- url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85")
- center/cover;
-}
-.eyebrow{
- font:11px Arial;
- color:#d66b61;
- letter-spacing:3px;
-}
-h1{
- font-size:clamp(43px,8vw,85px);
- font-weight:normal;
- line-height:1.05;
- margin:20px 0;
-}
+.hero{min-height:440px;padding:100px 9%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(0,0,0,.91),rgba(0,0,0,.25)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Marine%20Corps%20sniper%20team%2C%20Khe%20Sanh%20Valley.jpg?width=960") center/cover}
+.eyebrow{font:11px Arial;color:#d66b61;letter-spacing:3px}
+h1{font-size:clamp(43px,8vw,85px);font-weight:normal;line-height:1.05;margin:20px 0}
 .hero p{max-width:570px;color:#ddd}
-
-.intro{
- padding:65px 9%;
- background:#191817;
-}
-.intro h2,.chapter h2{
- font-size:clamp(30px,5vw,52px);
- font-weight:normal;
- line-height:1.15;
-}
+.intro{padding:65px 9%;background:#191817}
+.intro h2,.chapter h2{font-size:clamp(30px,5vw,52px);font-weight:normal;line-height:1.15}
 .intro p{max-width:750px;color:#aaa49a}
-
-.index{
- padding:65px 9%;
-}
-.index-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:12px;
- margin-top:30px;
-}
-.index-card{
- background:#1b1b1b;
- border:1px solid #393634;
- padding:20px;
- transition:.2s;
-}
-.index-card:hover{
- border-color:#a93630;
- transform:translateY(-3px);
-}
-.index-card small{
- color:#c45a51;
- font:10px Arial;
- letter-spacing:2px;
-}
+.index{padding:65px 9%}
+.index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:30px}
+.index-card{background:#1b1b1b;border:1px solid #393634;padding:20px;transition:.2s}
+.index-card:hover{border-color:#a93630;transform:translateY(-3px)}
+.index-card small{color:#c45a51;font:10px Arial;letter-spacing:2px}
 .index-card h3{font-size:20px;font-weight:normal}
-.index-card span{
- color:#aaa49a;
- font:10px Arial;
- letter-spacing:1px;
-}
-
-.chapter{
- padding:85px 9%;
- border-top:1px solid #393634;
- scroll-margin-top:70px;
-}
+.index-card span{color:#aaa49a;font:10px Arial;letter-spacing:1px}
+.chapter{padding:85px 9%;border-top:1px solid #393634;scroll-margin-top:70px}
 .chapter:nth-of-type(even){background:#191817}
-.chapter-top{
- display:flex;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:15px;
-}
-.chapter-number{
- font:11px Arial;
- letter-spacing:3px;
- color:#c45a51;
-}
+.chapter-number{font:11px Arial;letter-spacing:3px;color:#c45a51}
 .chapter h2{margin:15px 0 25px}
-.image-placeholder{
- width:100%;
- height:300px;
- margin:25px 0;
- background:
- linear-gradient(120deg,#292622,#464139,#1d211d);
- border:1px solid #48433c;
- display:flex;
- justify-content:center;
- align-items:center;
- text-align:center;
- color:#c3b9aa;
- font:11px Arial;
- letter-spacing:2px;
-}
-.content-layout{
- display:grid;
- grid-template-columns:2fr 1fr;
- gap:35px;
- margin-top:35px;
-}
-.content-box{
- background:#202020;
- border:1px solid #393634;
- padding:25px;
- min-height:150px;
-}
-.content-box h3{
- font-size:21px;
- font-weight:normal;
- margin-top:0;
-}
-.content-box p{
- color:#aaa49a;
- font-size:14px;
-}
-.placeholder{
- color:#777;
- font-style:italic;
-}
-.back{
- display:inline-block;
- margin-top:30px;
- color:#d66b61;
- font:11px Arial;
- letter-spacing:2px;
- text-transform:uppercase;
-}
-footer{
- padding:40px 9%;
- border-top:1px solid #393634;
- color:#888;
- font:11px Arial;
- letter-spacing:1px;
-}
-@media(max-width:650px){
- header{align-items:flex-start;flex-direction:column}
- nav{gap:12px}
- .hero{padding:75px 7%;min-height:380px}
- .intro,.index,.chapter{padding:55px 7%}
- .content-layout{grid-template-columns:1fr}
- .image-placeholder{height:210px}
-}
+.content-layout{display:grid;grid-template-columns:2fr 1fr;gap:35px;margin-top:35px}
+.content-box{background:#202020;border:1px solid #393634;padding:25px;min-height:150px}
+.content-box h3{font-size:21px;font-weight:normal;margin-top:0}
+.content-box p{color:#aaa49a;font-size:14px}
+.back{display:inline-block;margin-top:30px;color:#d66b61;font:11px Arial;letter-spacing:2px;text-transform:uppercase}
+footer{padding:40px 9%;border-top:1px solid #393634;color:#888;font:11px Arial;letter-spacing:1px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:75px 7%;min-height:380px}.intro,.index,.chapter{padding:55px 7%}.content-layout{grid-template-columns:1fr}}
+.photo{margin:25px 0}
+.photo img{display:block;width:100%;height:420px;object-fit:cover;background:#292622;border:1px solid #48433c}
+.photo figcaption{font:11px Arial;color:#aaa49a;margin-top:8px}
+.photo figcaption a,.content-box li a{color:#d66b61;text-decoration:underline}
+.content-box ul{padding-left:18px;color:#aaa49a;font-size:14px}
+.context{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.graphic{margin:25px 0;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center;background:linear-gradient(120deg,#292622,#1d211d);border:1px solid #48433c;font:13px Arial;letter-spacing:2px;color:#c3b9aa;padding:25px}
+.graphic b{width:100%;border-top:2px dashed #c45a51;border-bottom:2px dashed #c45a51;padding:14px 0;color:#d66b61}
+.graphic strong{font:normal 80px/1 Georgia,serif;color:#eeeae2}
+@media(max-width:650px){.photo img{height:240px}}
 </style>
  <link rel="stylesheet" href="menu.css">
 <script src="menu.js" defer></script>
 </head>
-
 <body>
-
 <header>
  <a class="logo" href="index.html">ARCHIVIO / 2026</a>
- <nav>
-  <a href="index.html">Home</a>
-  <a href="mappa.html">Cartina</a>
-  <a href="#capitoli">Capitoli</a>
- </nav>
+ <nav><a href="index.html">Home</a><a href="mappa.html">Cartina</a><a href="#capitoli">Capitoli</a></nav>
 </header>
-
 <section class="hero">
  <div class="eyebrow">DOSSIER STORICO / 1954–1975</div>
  <h1>Vietnam:<br>i luoghi della guerra.</h1>
- <p>
- Un percorso di approfondimento geografico e storico.
- Ogni luogo rappresenta una parte del conflitto.
- </p>
+ <p>Un percorso di approfondimento geografico e storico. Ogni luogo rappresenta una parte del conflitto.</p>
 </section>
-
 <section class="intro">
  <div class="eyebrow">ARCHIVIO / APPROFONDIMENTI</div>
  <h2>Un territorio.<br>Nove capitoli.</h2>
- <p>
- Questa sezione raccoglie gli approfondimenti dedicati
- alle località presenti nella cartina interattiva.
- </p>
+ <p>Questa sezione raccoglie gli approfondimenti dedicati alle località presenti nella cartina interattiva.</p>
+</section>
+<section class="chapter" id="contesto">
+ <div class="chapter-number">PER CAPIRE</div>
+ <h2>La guerra in breve.</h2>
+ <div class="context">
+  <div class="content-box"><h3>Le cause</h3><p>Il conflitto (1955–1975) nasce dalla decolonizzazione e si inserisce nella Guerra fredda. Gli Stati Uniti temevano che, caduto il Vietnam, il comunismo si estendesse al resto dell’Asia. Nel Sud, contro il governo di Saigon, combattevano i Viet Cong, appoggiati dal Nord.</p></div>
+  <div class="content-box"><h3>Perché vinse il Nord</h3><p>La superiorità tecnologica americana era poco efficace contro la guerriglia. I Viet Cong avevano l’appoggio di una parte della popolazione, il Nord riceveva aiuti da URSS e Cina e negli Stati Uniti cresceva la protesta contro la guerra.</p></div>
+  <div class="content-box"><h3>Il costo umano</h3><p>Le stime sono incerte: circa 1.100.000 combattenti del Nord e Viet Cong, 270.000 soldati del Sud, 58.000 americani e tra 500.000 e 2 milioni di civili. Costruire la pace significa anche ricordare chi non ha scelto la guerra.</p></div>
+ </div>
 </section>
 
 <section class="index" id="capitoli">
  <div class="eyebrow">INDICE DEI LUOGHI</div>
  <h2>Esplora i capitoli.</h2>
-
  <div class="index-grid">
   <a class="index-card" href="#hanoi">
    <small>01 / CAPITOLO</small><h3>Hanoi</h3><span>APRI →</span>
@@ -259,16 +117,10 @@ footer{
 <section class="chapter" id="hanoi">
  <div class="chapter-number">CAPITOLO 01 / LOCALITÀ</div>
  <h2>Hanoi</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI HANOI</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wreckage%20of%20B52%20bomber%2C%20downtown%20Hanoi%2C%20Vietnam.jpg?width=960" alt="Relitto di un B-52 abbattuto nel 1972, ancora nel lago Huu Tiep di Hanoi (foto recente di Mark Limb)." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>Relitto di un B-52 abbattuto nel 1972, ancora nel lago Huu Tiep di Hanoi (foto recente di Mark Limb). <a href="https://commons.wikimedia.org/wiki/File:Wreckage_of_B52_bomber%2C_downtown_Hanoi%2C_Vietnam.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box">
-   <h3>Approfondimento storico</h3>
-   <p class="placeholder">Contenuti da inserire dopo la ricerca.</p>
-  </div>
-  <div class="content-box">
-   <h3>Documentazione</h3>
-   <p class="placeholder">Fonti, documenti e riferimenti da inserire.</p>
-  </div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Il 2 settembre 1945, in piazza Ba Dinh, Ho Chi Minh proclamò l’indipendenza del Vietnam. La Francia però volle riprendersi la colonia e dal 1946 si combatté la guerra d’Indocina. Dopo gli accordi di Ginevra del 1954 Hanoi divenne la capitale del Vietnam del Nord, governato dai comunisti.</p><p>Durante la guerra la città guidò lo sforzo militare verso il Sud e subì i bombardamenti americani. I più duri furono quelli del «Natale 1972» (18–29 dicembre): secondo le fonti vietnamite morirono oltre 1.600 civili tra Hanoi e Haiphong. Un mese dopo furono firmati gli accordi di Parigi.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>1945: dichiarazione d’indipendenza</li><li>1954: capitale del Nord</li><li>1972: bombardamenti di Natale</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://en.wikipedia.org/wiki/B-52_Victory_Museum,_Hanoi" target="_blank" rel="noopener">B-52 Victory Museum</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -277,10 +129,10 @@ footer{
 <section class="chapter" id="dienbienphu">
  <div class="chapter-number">CAPITOLO 02 / LOCALITÀ</div>
  <h2>Dien Bien Phu</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI DIEN BIEN PHU</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victory%20in%20Battle%20of%20Dien%20Bien%20Phu.jpg?width=960" alt="La bandiera Viet Minh sul comando francese, 1954." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>La bandiera Viet Minh sul comando francese, 1954. <a href="https://commons.wikimedia.org/wiki/File:Victory_in_Battle_of_Dien_Bien_Phu.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Alla fine del 1953 i francesi fortificarono questa valle vicina al Laos, convinti di poterla rifornire per via aerea. Il generale Vo Nguyen Giap fece trascinare l’artiglieria sulle colline circostanti, spesso a forza di braccia, e circondò la base.</p><p>L’assedio iniziò il 13 marzo 1954 e, distrutta la pista d’atterraggio, i francesi rimasero isolati. Il 7 maggio si arresero: oltre 11.000 soldati furono fatti prigionieri. Fu la prima grande vittoria di un esercito anticoloniale su una potenza europea in una battaglia campale e portò agli accordi di Ginevra.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>13 marzo 1954: inizio dell’assedio</li><li>7 maggio 1954: resa francese</li><li>Luglio 1954: accordi di Ginevra</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://en.wikipedia.org/wiki/Battle_of_Dien_Bien_Phu" target="_blank" rel="noopener">Battle of Dien Bien Phu</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -289,10 +141,10 @@ footer{
 <section class="chapter" id="parallelo">
  <div class="chapter-number">CAPITOLO 03 / LOCALITÀ</div>
  <h2>Il 17° parallelo</h2>
- <div class="image-placeholder">IMMAGINE STORICA DELLA LINEA DI DEMARCAZIONE</div>
+ <div class="graphic"><span>VIETNAM DEL NORD<br><small>Hanoi</small></span><b>17° PARALLELO · FIUME BEN HAI</b><span>VIETNAM DEL SUD<br><small>Saigon</small></span></div>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>A Ginevra il Vietnam fu diviso provvisoriamente lungo il 17° parallelo, presso il fiume Ben Hai, con una zona demilitarizzata sulle due rive. Nel 1956 si sarebbero dovute tenere elezioni per riunire il Paese.</p><p>Le elezioni non si fecero mai: il governo del Sud di Ngo Dinh Diem, sostenuto dagli Stati Uniti, le rifiutò. Centinaia di migliaia di persone, soprattutto cattolici, fuggirono verso Sud e il confine temporaneo divenne una frontiera della Guerra fredda. Il ponte Hien Luong ne è ancora il simbolo.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>1954: divisione del Paese</li><li>1956: elezioni mancate</li><li>1976: riunificazione ufficiale</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://en.wikipedia.org/wiki/B%E1%BA%BFn_H%E1%BA%A3i_River" target="_blank" rel="noopener">Ben Hai River</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -301,10 +153,10 @@ footer{
 <section class="chapter" id="khesanh">
  <div class="chapter-number">CAPITOLO 04 / LOCALITÀ</div>
  <h2>Khe Sanh</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI KHE SANH</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khe%20Sanh%20Bunkers%20and%20burning%20Fuel%20Dump.jpg?width=960" alt="Bunker e deposito di carburante in fiamme nella base di Khe Sanh, 1968." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>Bunker e deposito di carburante in fiamme nella base di Khe Sanh, 1968. <a href="https://commons.wikimedia.org/wiki/File:Khe_Sanh_Bunkers_and_burning_Fuel_Dump.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Khe Sanh era una base dei Marines vicino alla zona demilitarizzata e al confine con il Laos. Il 21 gennaio 1968 le forze nordvietnamite la attaccarono e la assediarono per 77 giorni, sotto un intenso fuoco d’artiglieria.</p><p>Gli Stati Uniti, temendo una nuova Dien Bien Phu, rifornirono la base dal cielo e sganciarono sull’area circa 100.000 tonnellate di bombe. L’assedio fu rotto in aprile, ma in estate la base venne abbandonata. Molti storici ritengono che servisse anche ad attirare le truppe lontano dalle città prima dell’offensiva del Têt.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>21 gennaio 1968: inizio dell’assedio</li><li>Aprile 1968: arrivo dei soccorsi</li><li>Luglio 1968: abbandono della base</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://libguides.fau.edu/vietnam-war/us-military-khe-sanh" target="_blank" rel="noopener">Khe Sanh, guida FAU</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -313,10 +165,10 @@ footer{
 <section class="chapter" id="hue">
  <div class="chapter-number">CAPITOLO 05 / LOCALITÀ</div>
  <h2>Hue</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI HUE</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/US%20Marines%20move%20through%20streets%20of%20Hue%2C%20Vietnam%20%281968%29.jpg?width=960" alt="Marines statunitensi per le strade di Hue, 1968." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>Marines statunitensi per le strade di Hue, 1968. <a href="https://commons.wikimedia.org/wiki/File:US_Marines_move_through_streets_of_Hue%2C_Vietnam_%281968%29.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Antica capitale imperiale, Hue fu occupata il 31 gennaio 1968, durante l’offensiva del Têt, il capodanno vietnamita. Americani e sudvietnamiti la riconquistarono dopo circa un mese di combattimenti casa per casa, con gran parte della città ridotta in macerie.</p><p>Durante l’occupazione le forze comuniste uccisero migliaia di civili, poi ritrovati in fosse comuni. L’offensiva fallì militarmente, ma le immagini in televisione convinsero molti americani che la vittoria era tutt’altro che vicina.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>31 gennaio 1968: inizio dell’offensiva</li><li>Fine febbraio: riconquista della Cittadella</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://www.pendleton.marines.mil/Photos/igphoto/2002243219/" target="_blank" rel="noopener">Marines: Battle of Hue</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -325,10 +177,10 @@ footer{
 <section class="chapter" id="danang">
  <div class="chapter-number">CAPITOLO 06 / LOCALITÀ</div>
  <h2>Da Nang</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI DA NANG</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marine%20da%20nang.jpg?width=960" alt="Un giovane marine attende sulla spiaggia di Da Nang, 3 agosto 1965." loading="lazy" style="object-position:center 25%" onerror="this.hidden=true"><figcaption>Un giovane marine attende sulla spiaggia di Da Nang, 3 agosto 1965. <a href="https://commons.wikimedia.org/wiki/File:Marine_da_nang.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Nell’agosto 1964 l’incidente del Golfo del Tonchino spinse il Congresso a dare al presidente Johnson ampi poteri di guerra. L’8 marzo 1965 circa 3.500 Marines sbarcarono a Da Nang: furono i primi reparti di combattimento. Nel 1968 i soldati americani in Vietnam superavano il mezzo milione.</p><p>La base aerea di Da Nang divenne una delle più trafficate del conflitto e fu usata anche per stoccare defolianti come l’Agente Arancio, che distruggevano la giungla e contenevano diossina. I danni alla salute e all’ambiente durano da decenni: la bonifica dell’aeroporto si è conclusa nel 2018.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>1964: Golfo del Tonchino</li><li>8 marzo 1965: sbarco dei Marines</li><li>2018: fine della bonifica</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://www.history.com/this-day-in-history/March-8/u-s-marines-land-at-da-nang" target="_blank" rel="noopener">History: Marines a Da Nang</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -337,10 +189,10 @@ footer{
 <section class="chapter" id="mylai">
  <div class="chapter-number">CAPITOLO 07 / LOCALITÀ</div>
  <h2>My Lai</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI MY LAI</div>
+ <div class="graphic"><span>16 MARZO 1968</span><strong>504</strong><span>civili uccisi, secondo il conteggio vietnamita<br>In memoria delle vittime</span></div>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Il 16 marzo 1968 una compagnia di soldati statunitensi entrò nel villaggio di My Lai cercando guerriglieri Viet Cong. Non incontrò resistenza, ma uccise 504 civili disarmati, in gran parte donne, bambini e anziani. Il pilota d’elicottero Hugh Thompson intervenne per salvare alcuni abitanti.</p><p>L’esercito nascose i fatti fino al 1969, quando il giornalista Seymour Hersh li rese pubblici. Fu condannato un solo ufficiale, il tenente William Calley, che scontò pochi anni, quasi tutti agli arresti domiciliari. My Lai ci interroga sulla responsabilità individuale: obbedire a un ordine non giustifica un crimine.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>16 marzo 1968: il massacro</li><li>1969: la scoperta</li><li>1971: condanna di Calley</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://www.ncpedia.org/media/gravestone-style-monument" target="_blank" rel="noopener">NCpedia: memoriale di My Lai</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -349,10 +201,10 @@ footer{
 <section class="chapter" id="saigon">
  <div class="chapter-number">CAPITOLO 08 / LOCALITÀ</div>
  <h2>Saigon</h2>
- <div class="image-placeholder">IMMAGINE STORICA DI SAIGON</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/T-54A%20or%20Type%2059%20main%20battle%20tank%20at%20the%20Reunification%20Palace.jpg?width=960" alt="Un carro armato esposto oggi al Palazzo della Riunificazione, memoria del 30 aprile 1975." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>Un carro armato esposto oggi al Palazzo della Riunificazione, memoria del 30 aprile 1975. <a href="https://commons.wikimedia.org/wiki/File:T-54A_or_Type_59_main_battle_tank_at_the_Reunification_Palace.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Dopo il ritiro americano (1973) il Vietnam del Sud resistette per due anni. Nella primavera del 1975 l’offensiva del Nord avanzò rapidamente fino a Saigon, mentre gli elicotteri evacuavano americani e migliaia di vietnamiti.</p><p>Il 30 aprile i carri armati sfondarono i cancelli del Palazzo dell’Indipendenza e il governo del Sud si arrese. La città fu ribattezzata Città di Ho Chi Minh. La pace non cancellò le sofferenze: molti finirono nei campi di rieducazione e centinaia di migliaia fuggirono via mare, i «boat people».</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>29–30 aprile 1975: evacuazione</li><li>30 aprile 1975: resa</li><li>1976: Vietnam unificato</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://www.npr.org/sections/the-picture-show/2025/04/30/g-s1-63099/fall-of-saigon-photos-50-years-later" target="_blank" rel="noopener">NPR: la caduta di Saigon</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -361,10 +213,10 @@ footer{
 <section class="chapter" id="sentiero">
  <div class="chapter-number">CAPITOLO 09 / LOCALITÀ</div>
  <h2>Il sentiero di Ho Chi Minh</h2>
- <div class="image-placeholder">IMMAGINE STORICA DEL SENTIERO</div>
+ <figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/USN%201144308.jpg?width=960" alt="Veduta aerea del Sentiero di Ho Chi Minh in Laos." loading="lazy" style="object-position:center" onerror="this.hidden=true"><figcaption>Veduta aerea del Sentiero di Ho Chi Minh in Laos. <a href="https://commons.wikimedia.org/wiki/File:USN_1144308.jpg" target="_blank" rel="noopener">Wikimedia Commons: autore e licenza</a></figcaption></figure>
  <div class="content-layout">
-  <div class="content-box"><h3>Approfondimento storico</h3><p class="placeholder">Contenuti da inserire dopo la ricerca.</p></div>
-  <div class="content-box"><h3>Documentazione</h3><p class="placeholder">Fonti, documenti e riferimenti da inserire.</p></div>
+  <div class="content-box"><h3>Approfondimento storico</h3><p>Dal 1959 il Nord costruì una rete di piste, strade e depositi attraverso Laos e Cambogia per rifornire i combattenti nel Sud. All’inizio si procedeva a piedi e in bicicletta, poi arrivarono i camion; la giungla nascondeva il percorso.</p><p>Gli Stati Uniti lo bombardarono per anni senza riuscire a interromperlo. Il Laos, ufficialmente neutrale, divenne uno dei Paesi più bombardati della storia in rapporto agli abitanti, e gli ordigni inesplosi fanno vittime ancora oggi.</p></div>
+  <div class="content-box"><h3>Date chiave</h3><ul><li>1959: nascita del Sentiero</li><li>1965: bombardamenti sistematici</li><li>1975: fine della guerra</li></ul><h3>Fonti</h3><ul><li><a href="https://www.geopop.it/guerra-del-vietnam-cronologia-origine-cause-fine-storia-riassunto/" target="_blank" rel="noopener">Geopop, La guerra del Vietnam</a></li><li><a href="https://en.wikipedia.org/wiki/Ho_Chi_Minh_Trail" target="_blank" rel="noopener">Ho Chi Minh trail</a></li></ul></div>
  </div>
  <a class="back" href="mappa.html">← Torna alla cartina</a>
 </section>
@@ -373,6 +225,5 @@ footer{
  ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA<br><br>
  MAPPE PER COSTRUIRE LA PACE · ARCHIVIO STORICO
 </footer>
-
 </body>
 </html>
