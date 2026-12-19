@@ -4,534 +4,700 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE SECOND WORLD WAR | Digital Archive</title>
+<title>The Second World War | War / Memory / Peace</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="menu.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="menu.js" defer></script>
 
 <style>
 :root{
-  --bg:#101010;
-  --panel:#191919;
-  --panel2:#202020;
-  --text:#e9e5dc;
-  --muted:#99948b;
-  --red:#9f2929;
-  --line:#393632;
-  --gold:#b39a70;
+ --bg:#101010;
+ --panel:#191919;
+ --panel2:#202020;
+ --red:#a64b40;
+ --gold:#c5a36b;
+ --white:#e9e5dd;
+ --muted:#a19d95;
+ --line:#393632;
+ --mono:'DM Mono',monospace;
+ --serif:'Playfair Display',serif;
+ --sans:'DM Sans',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  line-height:1.7;
-}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);line-height:1.7}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
+img{display:block;width:100%;object-fit:cover}
 ::selection{background:var(--red);color:white}
 
 nav{
-  position:fixed;top:0;left:0;width:100%;
-  z-index:1000;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:17px 6%;
-  background:rgba(12,12,12,.92);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);
+ position:sticky;top:0;z-index:1000;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 6%;background:rgba(16,16,16,.96);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(12px)
 }
-.logo{
-  font-family:"DM Mono",monospace;
-  font-size:12px;letter-spacing:3px;color:var(--gold);
-}
-.navlinks{display:flex;gap:22px;align-items:center}
-.navlinks a{
-  font-size:10px;letter-spacing:1.5px;
-  color:var(--muted);transition:.3s;
-}
-.navlinks a:hover{color:white}
-.menu-button{
-  display:none;background:none;border:1px solid var(--line);
-  color:white;padding:7px 12px;cursor:pointer;
-}
+.logo{font:12px var(--mono);letter-spacing:2px;color:var(--gold)}
+.navlinks{display:flex;gap:25px}
+.navlinks a{font:10px var(--mono);letter-spacing:1px;color:var(--muted);transition:.2s}
+.navlinks a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--white);padding:7px 12px;cursor:pointer}
 
 .hero{
-  min-height:100vh;
-  display:flex;align-items:flex-end;
-  padding:150px 9% 90px;
-  position:relative;overflow:hidden;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.45)),
-  linear-gradient(0deg,#101010 0%,transparent 65%),
-  url("https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=2000&q=85") center/cover;
+ min-height:650px;position:relative;display:flex;align-items:center;
+ padding:100px 9%;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(10,10,10,.97) 0%,rgba(10,10,10,.78) 55%,rgba(10,10,10,.25) 100%),
+ url('https://commons.wikimedia.org/wiki/Special:FilePath/WWII_London_Blitz_East_London.jpg') center/cover;
+ border-bottom:1px solid var(--line)
 }
-.hero-content{max-width:850px;position:relative;z-index:2}
-.eyebrow{
-  font-family:"DM Mono",monospace;
-  font-size:11px;letter-spacing:4px;
-  color:var(--gold);text-transform:uppercase;
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 30%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow,.number,.micro,.section-label,.caption,.tag{
+ font:10px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--gold)
 }
-.hero h1{
-  font-family:"Playfair Display",serif;
-  font-size:clamp(55px,10vw,125px);
-  line-height:.95;margin:25px 0;
-  font-weight:500;
-}
-.hero h1 span{color:#a52c2c}
-.hero p{max-width:570px;color:#c1bdb5;font-size:15px}
-.cta{
-  display:inline-block;margin-top:35px;
-  padding:15px 25px;border:1px solid #a52c2c;
-  font-size:10px;letter-spacing:2px;
-  transition:.3s;
-}
-.cta:hover{background:var(--red)}
+.eyebrow{margin-bottom:25px}
+.hero h1{font:clamp(54px,9vw,110px)/.98 var(--serif);letter-spacing:-3px;margin-bottom:28px}
+.hero h1 span{color:var(--red)}
+.hero p{max-width:560px;color:#c3beb5;font-size:17px;margin-bottom:32px}
+.cta{display:inline-block;border:1px solid var(--gold);padding:13px 20px;font:10px var(--mono);letter-spacing:1.5px;color:var(--gold);transition:.25s}
+.cta:hover{background:var(--gold);color:#111}
+.hero-stamp{position:absolute;right:8%;bottom:80px;z-index:2;font:11px var(--mono);color:#d0c8b9;text-align:right;letter-spacing:2px}
 
-section{padding:105px 9%;scroll-margin-top:70px}
-.section-top{margin-bottom:45px}
-.number{
-  color:var(--red);font-family:"DM Mono",monospace;
-  font-size:11px;letter-spacing:3px;
-}
-h2{
-  font-family:"Playfair Display",serif;
-  font-size:clamp(35px,5vw,58px);
-  font-weight:500;line-height:1.1;margin-top:12px;
-}
-.intro{color:var(--muted);max-width:650px;margin-top:15px;font-size:14px}
-.divider{height:1px;background:var(--line);margin:35px 0}
+section{padding:95px 8%;border-bottom:1px solid var(--line)}
+.section-head{max-width:760px;margin-bottom:45px}
+.number{margin-bottom:15px;color:var(--red)}
+h2{font:clamp(34px,5vw,55px)/1.1 var(--serif);margin-bottom:17px}
+.intro{color:var(--muted);font-size:16px;max-width:680px}
+h3{font:25px var(--serif);margin-bottom:12px}
+p{color:#c1bdb5}
+.gold{color:var(--gold)}
+.red{color:var(--red)}
+.small{font-size:13px;color:var(--muted)}
+.rule{height:1px;background:var(--line);margin:30px 0}
 
-/* TIMELINE */
-.timeline{
-  display:grid;grid-template-columns:repeat(6,1fr);
-  gap:10px;margin-top:40px;
-}
-.time-card{
-  background:var(--panel);border:1px solid var(--line);
-  padding:22px 15px;cursor:pointer;text-align:left;
-  color:var(--text);transition:.3s;min-height:145px;
-}
-.time-card:hover,.time-card.active{
-  border-color:var(--red);background:#241919;
-  transform:translateY(-4px);
-}
-.time-card strong{
-  display:block;font-family:"Playfair Display",serif;
-  font-size:27px;color:var(--gold);margin-bottom:12px;
-}
-.time-card span{font-size:11px;color:var(--muted)}
-.detail-panel{
-  display:none;margin-top:15px;padding:25px;
-  background:var(--panel2);border-left:3px solid var(--red);
-}
-.detail-panel.show{display:block;animation:fade .35s}
-.detail-panel h3{font-family:"Playfair Display",serif;font-size:25px;margin-bottom:8px}
-.detail-panel p{color:var(--muted);font-size:13px}
+.image-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px;margin-top:35px}
+.image-card{position:relative;min-height:220px;overflow:hidden;background:var(--panel)}
+.image-card img{height:100%;min-height:220px;filter:grayscale(100%);transition:.5s}
+.image-card:hover img{filter:grayscale(30%);transform:scale(1.04)}
+.image-card .caption{position:absolute;bottom:0;left:0;right:0;padding:30px 15px 13px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#eee;font-size:9px;letter-spacing:1px}
 
-/* MAP */
-.map-layout{
-  display:grid;grid-template-columns:1fr 280px;
-  gap:20px;margin-top:35px;
-}
-#warMap{
-  height:490px;background:#242424;
-  border:1px solid var(--line);z-index:1;
-}
-.map-info{
-  background:var(--panel);border:1px solid var(--line);
-  padding:25px;
-}
-.map-info h3{font-family:"Playfair Display",serif;font-size:25px}
-.map-info p{font-size:12px;color:var(--muted);margin-top:12px}
-.map-info .hint{font-family:"DM Mono",monospace;color:var(--gold);font-size:10px;letter-spacing:1px}
-.map-link{
-  display:inline-block;margin-top:25px;color:var(--gold);
-  font-size:10px;letter-spacing:1px;border-bottom:1px solid var(--gold);
-}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#191919;color:#eee}
-.leaflet-popup-content a{color:#c58d65}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:35px 0 25px}
+.time{background:var(--panel);border:1px solid var(--line);padding:18px 12px;text-align:left;color:var(--white);cursor:pointer;transition:.2s}
+.time strong{display:block;font:25px var(--serif);color:var(--gold);margin-bottom:5px}
+.time span{font:9px var(--mono);letter-spacing:1px;color:var(--muted)}
+.time:hover,.time.active{border-color:var(--red);background:#241b19}
+.detail{background:var(--panel);border-left:3px solid var(--red);padding:30px;min-height:165px}
+.detail h3{color:var(--gold)}
+.detail p{max-width:850px}
 
-/* LIFE TABS */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:35px 0 20px}
-.tab{
-  border:1px solid var(--line);background:transparent;
-  color:var(--muted);padding:13px 20px;
-  font-size:10px;letter-spacing:1.5px;cursor:pointer;
-}
+.map-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:stretch}
+#warMap{height:470px;background:#222;border:1px solid var(--line);z-index:1}
+.map-info{background:var(--panel);padding:30px;display:flex;flex-direction:column;justify-content:center}
+.map-info .micro{margin-bottom:15px}
+.map-info h3{font-size:30px}
+.map-info p{font-size:14px}
+.map-hint{margin-top:20px;font:10px var(--mono);color:var(--gold);letter-spacing:1px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);padding:26px;transition:.25s}
+.card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.card .micro{margin-bottom:16px;color:var(--red)}
+.card p{font-size:14px}
+.card h3{font-size:23px}
+.card img{height:180px;margin:-26px -26px 23px;width:calc(100% + 52px);filter:grayscale(100%)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:11px 17px;font:10px var(--mono);letter-spacing:1px;cursor:pointer}
 .tab.active,.tab:hover{background:var(--red);border-color:var(--red);color:white}
-.tab-content{
-  display:none;background:var(--panel);
-  border:1px solid var(--line);padding:35px;
-  min-height:180px;
-}
-.tab-content.active{display:block;animation:fade .35s}
-.tab-content h3{font-family:"Playfair Display",serif;font-size:30px}
-.tab-content p{color:var(--muted);font-size:13px;margin-top:12px}
+.tab-panel{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);min-height:300px}
+.tab-panel img{height:100%;min-height:300px;filter:grayscale(100%)}
+.tab-copy{padding:35px}
+.tab-copy p{font-size:15px;margin-bottom:15px}
 
-/* CARDS */
-.cards{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:18px;margin-top:35px;
-}
-.info-card{
-  background:var(--panel);border:1px solid var(--line);
-  padding:30px;cursor:pointer;transition:.3s;
-}
-.info-card:hover{border-color:var(--red);transform:translateY(-3px)}
-.info-card .symbol{font-size:25px;color:var(--red)}
-.info-card h3{font-family:"Playfair Display",serif;font-size:27px;margin:12px 0}
-.info-card p{color:var(--muted);font-size:12px}
-.card-more{display:none;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);color:#c9c1b4;font-size:13px}
-.info-card.open .card-more{display:block}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin:35px 0}
+.feature img{height:350px;filter:grayscale(100%)}
+.feature-copy{padding:15px}
+.feature-copy p{margin-bottom:15px}
+.quote{font:clamp(23px,3vw,34px)/1.35 var(--serif);color:var(--white);border-left:3px solid var(--gold);padding:20px 25px;margin:35px 0}
+.quote small{display:block;font:10px var(--mono);color:var(--gold);margin-top:15px;letter-spacing:1px}
 
-/* END */
-.end{
-  text-align:center;
-  background:linear-gradient(180deg,#101010,#211515);
-}
-.end h2{max-width:800px;margin:20px auto}
-.end p{color:var(--muted);max-width:650px;margin:20px auto;font-size:14px}
-.question{
-  margin:40px auto 0;max-width:650px;
-  padding:30px;border:1px solid var(--line);
-  background:var(--panel);
-}
-.question button{
-  margin:8px;padding:12px 18px;
-  border:1px solid var(--line);background:transparent;
-  color:var(--text);cursor:pointer;font-size:12px;
-}
-.question button:hover{background:var(--red)}
-#reflection{color:var(--gold);margin-top:20px;min-height:30px}
+.vocab{width:100%;border-collapse:collapse;margin-top:25px}
+.vocab th,.vocab td{padding:15px;text-align:left;border-bottom:1px solid var(--line)}
+.vocab th{font:10px var(--mono);letter-spacing:1px;color:var(--gold)}
+.vocab td{font-size:14px;color:#c8c3bb}
+.vocab td:first-child{color:var(--white);font-weight:700}
 
-footer{
-  padding:35px 9%;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;gap:20px;
-  color:var(--muted);font-size:10px;letter-spacing:1px;
-}
+.reflection{background:linear-gradient(135deg,#211b19,#151515);padding:55px;border:1px solid #554033}
+.reflection h2{max-width:650px}
+.reflection p{max-width:650px}
+.reflection button{margin-top:25px;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:12px 18px;font:10px var(--mono);letter-spacing:1px;cursor:pointer}
+.reflection button:hover{background:var(--gold);color:#111}
+#reflectionAnswer{display:none;margin-top:25px;padding-top:20px;border-top:1px solid var(--line);color:#ddd;max-width:700px}
+
+footer{padding:35px 8%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font:10px var(--mono);letter-spacing:1px}
 footer a{color:var(--gold)}
+.reveal{animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 
-@keyframes fade{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#202020;color:#eee}
+.leaflet-popup-content{font-family:var(--sans)}
+.leaflet-container a{color:var(--gold)}
 
-@media(max-width:850px){
-  .timeline{grid-template-columns:repeat(3,1fr)}
-  .map-layout{grid-template-columns:1fr}
-  .map-info{min-height:150px}
+@media(max-width:900px){
+ .navlinks{gap:12px}
+ .navlinks a{font-size:8px}
+ .timeline{grid-template-columns:repeat(3,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .image-grid{grid-template-columns:1fr 1fr}
+ .map-layout{grid-template-columns:1fr}
+ .map-info{min-height:220px}
 }
-@media(max-width:600px){
-  nav{padding:15px 5%}
-  .menu-button{display:block}
-  .navlinks{
-    display:none;position:absolute;top:60px;left:0;width:100%;
-    padding:20px;background:#111;flex-direction:column;align-items:flex-start;
-  }
-  .navlinks.open{display:flex}
-  .hero{padding:130px 7% 75px}
-  section{padding:75px 7%}
-  .timeline{grid-template-columns:repeat(2,1fr)}
-  .cards{grid-template-columns:1fr}
-  #warMap{height:380px}
-  footer{flex-direction:column}
+@media(max-width:650px){
+ nav{padding:14px 5%}
+ .menu{display:block}
+ .navlinks{display:none;position:absolute;top:57px;left:0;right:0;background:#151515;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}
+ .navlinks a{font-size:10px}
+ .hero{min-height:590px;padding:90px 7%}
+ .hero h1{letter-spacing:-1px}
+ .hero-stamp{display:none}
+ section{padding:70px 6%}
+ .timeline{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+ .image-grid{grid-template-columns:1fr}
+ .image-card,.image-card img{min-height:230px}
+ .tab-panel{grid-template-columns:1fr}
+ .tab-panel img{height:230px;min-height:230px}
+ .feature{grid-template-columns:1fr;gap:15px}
+ .feature img{height:250px}
+ .reflection{padding:30px 22px}
+ .vocab th,.vocab td{padding:10px 7px;font-size:12px}
+ #warMap{height:370px}
 }
 </style>
-  <link rel="stylesheet" href="menu.css">
-<script src="menu.js" defer></script>
 </head>
 
 <body>
 
 <nav>
-  <a class="logo" href="index.html">WAR / MEMORY / PEACE</a>
-  <button class="menu-button" onclick="toggleMenu()">MENU</button>
-  <div class="navlinks" id="navlinks">
-    <a href="#timeline">TIMELINE</a>
-    <a href="#map">MAP</a>
-    <a href="#life">LIFE</a>
-    <a href="#propaganda">PROPAGANDA</a>
-    <a href="#end">REFLECTION</a>
-  </div>
+ <a class="logo" href="index.html">WAR / MEMORY / PEACE</a>
+ <button class="menu" onclick="toggleMenu()">MENU ☰</button>
+ <div class="navlinks" id="navlinks">
+  <a href="#origins">ORIGINS</a>
+  <a href="#timeline">TIMELINE</a>
+  <a href="#map">MAP</a>
+  <a href="#people">PEOPLE</a>
+  <a href="#holocaust">HOLOCAUST</a>
+  <a href="#legacy">LEGACY</a>
+ </div>
 </nav>
 
-<!-- HERO -->
 <header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">1939 — 1945 / HISTORICAL ARCHIVE</div>
-    <h1>THE SECOND<br>WORLD <span>WAR.</span></h1>
-    <p>
-      A digital journey through one of the most significant
-      conflicts in human history.
-    </p>
-    <a href="#timeline" class="cta">ENTER THE EXHIBITION →</a>
-  </div>
+ <div class="hero-content">
+  <div class="eyebrow">HISTORY / 1939—1945 / THE WORLD AT WAR</div>
+  <h1>THE SECOND<br>WORLD <span>WAR.</span></h1>
+  <p>A conflict that changed the world forever. Six years of destruction, resistance, courage and loss — and a lesson humanity must never forget.</p>
+  <a href="#origins" class="cta">ENTER THE EXHIBITION →</a>
+ </div>
+ <div class="hero-stamp">ARCHIVE No. 1939—1945<br>EUROPE / ASIA / PACIFIC</div>
 </header>
 
-<!-- TIMELINE -->
-<section id="timeline">
-  <div class="section-top reveal">
-    <div class="number">01 / CHRONOLOGY</div>
-    <h2>The Timeline</h2>
-    <p class="intro">Explore the main stages of the conflict. Select a year to open its dedicated section.</p>
-  </div>
+<!-- 01 ORIGINS -->
+<section id="origins">
+ <div class="section-head">
+  <div class="number">01 / THE BEGINNING</div>
+  <h2>How did the war begin?</h2>
+  <p class="intro">The Second World War did not start suddenly. It was the result of years of political tension, economic crisis and territorial expansion.</p>
+ </div>
 
-  <div class="timeline reveal">
-    <button class="time-card" onclick="showTime(0,this)">
-      <strong>1939</strong><span>THE BEGINNING</span>
-    </button>
-    <button class="time-card" onclick="showTime(1,this)">
-      <strong>1940</strong><span>THE WAR EXPANDS</span>
-    </button>
-    <button class="time-card" onclick="showTime(2,this)">
-      <strong>1941</strong><span>GLOBAL CONFLICT</span>
-    </button>
-    <button class="time-card" onclick="showTime(3,this)">
-      <strong>1942–43</strong><span>TURNING POINTS</span>
-    </button>
-    <button class="time-card" onclick="showTime(4,this)">
-      <strong>1944</strong><span>LIBERATION</span>
-    </button>
-    <button class="time-card" onclick="showTime(5,this)">
-      <strong>1945</strong><span>THE END</span>
-    </button>
+ <div class="feature">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hitler_Stalin_Pact.jpg" alt="Historical image connected to the Nazi-Soviet Pact" onerror="this.style.display='none'">
+  <div class="feature-copy">
+   <div class="micro">1919—1939 / THE ROAD TO WAR</div>
+   <h3>A fragile peace</h3>
+   <p>After World War I, the Treaty of Versailles placed heavy limits and reparations on Germany. Many Germans felt humiliated and angry.</p>
+   <p>The Great Depression of 1929 caused unemployment and poverty. Extremist political movements became stronger.</p>
+   <p>Adolf Hitler came to power in Germany in 1933. Benito Mussolini ruled Italy, while Japan followed an aggressive military policy.</p>
   </div>
+ </div>
 
-  <div class="detail-panel" id="timePanel">
-    <h3 id="timeTitle">Select a year</h3>
-    <p id="timeText">The historical information for this section will be added here.</p>
-  </div>
+ <div class="cards">
+  <article class="card">
+   <div class="micro">1933 / GERMANY</div>
+   <h3>Hitler's rise</h3>
+   <p>The Nazi Party took control of Germany. Hitler wanted to expand German territory and build a dictatorship.</p>
+  </article>
+  <article class="card">
+   <div class="micro">1935 / ETHIOPIA</div>
+   <h3>Italian expansion</h3>
+   <p>Fascist Italy invaded Ethiopia. This showed Mussolini's ambition to create a new empire.</p>
+  </article>
+  <article class="card">
+   <div class="micro">1938 / MUNICH</div>
+   <h3>Appeasement</h3>
+   <p>Britain and France accepted German control of the Sudetenland, hoping to avoid war. Hitler continued his expansion.</p>
+  </article>
+ </div>
+
+ <div class="quote">
+  On 1 September 1939, Germany invaded Poland. Two days later, Britain and France declared war on Germany.
+  <small>THE OFFICIAL BEGINNING OF WORLD WAR II</small>
+ </div>
 </section>
 
-<!-- MAP -->
-<section id="map" style="background:#151515">
-  <div class="section-top reveal">
-    <div class="number">02 / GEOGRAPHY</div>
-    <h2>The Interactive Map</h2>
-    <p class="intro">Explore the geographical areas connected to the conflict. Select a marker to open its information panel.</p>
-  </div>
+<!-- 02 TIMELINE -->
+<section id="timeline" style="background:#151515">
+ <div class="section-head">
+  <div class="number">02 / SIX YEARS OF CONFLICT</div>
+  <h2>The war, year by year.</h2>
+  <p class="intro">Select a year to discover the events that changed the course of the conflict.</p>
+ </div>
 
-  <div class="map-layout reveal">
-    <div id="warMap"></div>
-    <div class="map-info">
-      <div class="hint">INTERACTIVE ATLAS</div>
-      <h3 id="mapTitle">Explore the map</h3>
-      <p id="mapText">Select one of the markers on the map to display the corresponding information.</p>
-      <a href="#mapDetails" class="map-link">GO TO THE SECTION ↓</a>
-    </div>
-  </div>
+ <div class="timeline">
+  <button class="time active" onclick="showYear(0,this)"><strong>1939</strong><span>THE OUTBREAK</span></button>
+  <button class="time" onclick="showYear(1,this)"><strong>1940</strong><span>EUROPE FALLS</span></button>
+  <button class="time" onclick="showYear(2,this)"><strong>1941</strong><span>GLOBAL WAR</span></button>
+  <button class="time" onclick="showYear(3,this)"><strong>1942–43</strong><span>TURNING POINTS</span></button>
+  <button class="time" onclick="showYear(4,this)"><strong>1944</strong><span>LIBERATION</span></button>
+  <button class="time" onclick="showYear(5,this)"><strong>1945</strong><span>THE END</span></button>
+ </div>
 
-  <div id="mapDetails" class="detail-panel">
-    <h3>Geographical archive</h3>
-    <p>Dedicated historical information and images for each location will be added here.</p>
-  </div>
+ <div class="detail">
+  <div class="micro" id="yearLabel">SEPTEMBER 1939</div>
+  <h3 id="yearTitle">The invasion of Poland</h3>
+  <p id="yearText">Germany invaded Poland on 1 September 1939. Britain and France declared war on Germany on 3 September. The conflict had begun.</p>
+ </div>
 </section>
 
-<!-- LIFE DURING WAR -->
-<section id="life">
-  <div class="section-top reveal">
-    <div class="number">03 / HUMAN STORIES</div>
-    <h2>Life During the War</h2>
-    <p class="intro">The conflict experienced through different human perspectives.</p>
-  </div>
+<!-- 03 MAP -->
+<section id="map">
+ <div class="section-head">
+  <div class="number">03 / A GLOBAL CONFLICT</div>
+  <h2>The war across the world.</h2>
+  <p class="intro">World War II was fought across Europe, North Africa and the Pacific. Select a marker on the map to explore important places.</p>
+ </div>
 
-  <div class="tabs reveal">
-    <button class="tab active" onclick="openTab('soldier',this)">A SOLDIER'S LIFE</button>
-    <button class="tab" onclick="openTab('civilian',this)">CIVILIAN LIFE</button>
-    <button class="tab" onclick="openTab('children',this)">CHILDREN</button>
+ <div class="map-layout">
+  <div id="warMap"></div>
+  <div class="map-info">
+   <div class="micro" id="mapDate">1939—1945 / WORLDWIDE</div>
+   <h3 id="mapTitle">A war without borders</h3>
+   <p id="mapText">From the cities of Europe to the islands of the Pacific, the conflict affected millions of people. Choose a marker to discover a key location.</p>
+   <div class="map-hint">← SELECT A LOCATION ON THE MAP</div>
   </div>
-
-  <div id="soldier" class="tab-content active">
-    <h3>A Soldier's Life</h3>
-    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
-  </div>
-  <div id="civilian" class="tab-content">
-    <h3>A Civilian's Life</h3>
-    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
-  </div>
-  <div id="children" class="tab-content">
-    <h3>Children During the War</h3>
-    <p>Dedicated space for historical information, photographs, testimonies and documents.</p>
-  </div>
+ </div>
 </section>
 
-<!-- PROPAGANDA AND RESISTANCE -->
-<section id="propaganda" style="background:#151515">
-  <div class="section-top reveal">
-    <div class="number">04 / IDEAS AND RESISTANCE</div>
-    <h2>Propaganda & Resistance</h2>
-    <p class="intro">Two different ways in which people and governments influenced the course of the conflict.</p>
-  </div>
+<!-- 04 TURNING POINTS -->
+<section style="background:#151515">
+ <div class="section-head">
+  <div class="number">04 / THE CHANGE OF DIRECTION</div>
+  <h2>Turning points.</h2>
+  <p class="intro">Between 1942 and 1943, several major battles changed the direction of the war. The Axis powers began to lose their advantage.</p>
+ </div>
 
-  <div class="cards reveal">
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">01</div>
-      <h3>Propaganda</h3>
-      <p>Posters, communication and mass persuasion.</p>
-      <div class="card-more">
-        <p>Dedicated space for historical documents, posters, images and analysis.</p>
-      </div>
-    </article>
-
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">02</div>
-      <h3>Resistance</h3>
-      <p>People and movements opposing occupation and oppression.</p>
-      <div class="card-more">
-        <p>Dedicated space for historical information, testimonies and documents.</p>
-      </div>
-    </article>
-  </div>
+ <div class="cards">
+  <article class="card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Midway.jpg" alt="Battle of Midway">
+   <div class="micro">JUNE 1942 / PACIFIC</div>
+   <h3>Midway</h3>
+   <p>The United States defeated the Japanese fleet. Japan's expansion in the Pacific was stopped.</p>
+  </article>
+  <article class="card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_El_Alamein.jpg" alt="Battle of El Alamein">
+   <div class="micro">OCTOBER—NOVEMBER 1942 / AFRICA</div>
+   <h3>El Alamein</h3>
+   <p>British and Commonwealth forces defeated the Axis army in North Africa, protecting the route to the Suez Canal.</p>
+  </article>
+  <article class="card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv_Bild_183-J20383,_Stalingrad,_zerst%C3%B6rte_H%C3%A4user.jpg" alt="Ruins of Stalingrad">
+   <div class="micro">1942—1943 / SOVIET UNION</div>
+   <h3>Stalingrad</h3>
+   <p>The German army suffered a major defeat. The Soviet Union began to push German forces westwards.</p>
+  </article>
+ </div>
 </section>
 
-<!-- END OF WAR -->
-<section id="end">
-  <div class="section-top reveal">
-    <div class="number">05 / AFTERMATH</div>
-    <h2>The End of the War</h2>
-    <p class="intro">A dedicated section for the consequences of the conflict and the new international order.</p>
+<!-- 05 PEOPLE -->
+<section id="people">
+ <div class="section-head">
+  <div class="number">05 / LIFE DURING THE WAR</div>
+  <h2>War was everywhere.</h2>
+  <p class="intro">The conflict was not only fought by armies. It changed the daily lives of soldiers, families and children.</p>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" onclick="showPeople(0,this)">SOLDIERS</button>
+  <button class="tab" onclick="showPeople(1,this)">CIVILIANS</button>
+  <button class="tab" onclick="showPeople(2,this)">CHILDREN</button>
+ </div>
+
+ <div class="tab-panel">
+  <img id="peopleImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Normandy_landings.jpg" alt="Soldiers during World War II">
+  <div class="tab-copy">
+   <div class="micro" id="peopleLabel">ON THE FRONT LINE</div>
+   <h3 id="peopleTitle">The life of a soldier</h3>
+   <p id="peopleText">Soldiers lived in dangerous conditions. They faced cold, hunger, fear and the constant risk of death. Many were far away from their families for years.</p>
+   <p id="peopleText2">Medical care was often limited, and physical and psychological injuries could last long after the war ended.</p>
   </div>
-
-  <div class="cards reveal">
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">01</div>
-      <h3>Destruction & Loss</h3>
-      <p>Human, social and material consequences.</p>
-      <div class="card-more">Historical information and documents will be added here.</div>
-    </article>
-
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">02</div>
-      <h3>Reconstruction</h3>
-      <p>The challenge of rebuilding societies.</p>
-      <div class="card-more">Historical information and documents will be added here.</div>
-    </article>
-
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">03</div>
-      <h3>The United Nations</h3>
-      <p>International cooperation and the search for peace.</p>
-      <div class="card-more">Historical information and documents will be added here.</div>
-    </article>
-
-    <article class="info-card" onclick="this.classList.toggle('open')">
-      <div class="symbol">04</div>
-      <h3>A New World</h3>
-      <p>The international balance after the conflict.</p>
-      <div class="card-more">Historical information and documents will be added here.</div>
-    </article>
-  </div>
+ </div>
 </section>
 
-<!-- REFLECTION -->
-<section class="end">
-  <div class="number">06 / FINAL REFLECTION</div>
-  <h2>Has humanity really learned from history?</h2>
-  <p>
-    History is not only about remembering what happened.
-    It is also about understanding what must never happen again.
-  </p>
+<!-- 06 ITALY -->
+<section style="background:#151515">
+ <div class="section-head">
+  <div class="number">06 / ITALY IN THE WAR</div>
+  <h2>A country divided.</h2>
+  <p class="intro">Italy entered the war in 1940 as an ally of Nazi Germany. But military defeats and political crisis changed the country's future.</p>
+ </div>
 
-  <div class="question">
-    <p>What is the most important lesson we should remember?</p>
-    <button onclick="reflect(0)">PEACE</button>
-    <button onclick="reflect(1)">FREEDOM</button>
-    <button onclick="reflect(2)">HUMAN DIGNITY</button>
-    <div id="reflection"></div>
+ <div class="feature">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Italian_partisans_1945.jpg" alt="Italian resistance fighters" onerror="this.style.display='none'">
+  <div class="feature-copy">
+   <div class="micro">1943—1945 / OCCUPATION AND RESISTANCE</div>
+   <h3>From dictatorship to liberation</h3>
+   <p>On 25 July 1943, Mussolini was removed from power. On 8 September, Italy announced an armistice with the Allies.</p>
+   <p>German forces occupied much of northern and central Italy. The country became divided, and a civil conflict developed.</p>
+   <p>Many Italians joined the Resistance, fighting against Nazi occupation and Fascism. On 25 April 1945, the Resistance and Allied forces helped bring liberation to northern Italy.</p>
   </div>
+ </div>
+
+ <div class="cards">
+  <article class="card">
+   <div class="micro">25 JULY 1943</div>
+   <h3>Fall of Mussolini</h3>
+   <p>The Fascist regime collapsed after years of war and military failures.</p>
+  </article>
+  <article class="card">
+   <div class="micro">8 SEPTEMBER 1943</div>
+   <h3>The armistice</h3>
+   <p>Italy announced its surrender to the Allies. German troops took control of large parts of the country.</p>
+  </article>
+  <article class="card">
+   <div class="micro">25 APRIL 1945</div>
+   <h3>Liberation</h3>
+   <p>The Resistance played a central role in the liberation of Italy from Nazi-Fascist occupation.</p>
+  </article>
+ </div>
+</section>
+
+<!-- 07 HOLOCAUST -->
+<section id="holocaust">
+ <div class="section-head">
+  <div class="number">07 / THE CRIME OF GENOCIDE</div>
+  <h2>The Holocaust.</h2>
+  <p class="intro">One of the darkest chapters in human history. Remembering the victims is a responsibility, not only a historical exercise.</p>
+ </div>
+
+ <div class="feature">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Auschwitz_Liberated_January_1945.jpg" alt="Survivors of Auschwitz after liberation">
+  <div class="feature-copy">
+   <div class="micro">1933—1945 / NAZI PERSECUTION</div>
+   <h3>A system of persecution and murder</h3>
+   <p>The Nazi regime built a system based on racism, antisemitism and the idea that some people were less valuable than others.</p>
+   <p>Jews were the main target of the Holocaust. Around six million Jewish people were murdered by Nazi Germany and its collaborators.</p>
+   <p>Millions of other people were also persecuted and murdered, including Roma and Sinti, people with disabilities, Soviet prisoners of war, political opponents and other groups.</p>
+  </div>
+ </div>
+
+ <div class="quote">
+  The Holocaust shows what can happen when hatred, racism and discrimination become government policy.
+  <small>REMEMBERING IS A FORM OF RESPONSIBILITY</small>
+ </div>
+
+ <div class="cards">
+  <article class="card">
+   <div class="micro">DISCRIMINATION</div>
+   <h3>Exclusion</h3>
+   <p>Jewish people were deprived of rights, jobs and freedom. Nazi laws turned discrimination into state policy.</p>
+  </article>
+  <article class="card">
+   <div class="micro">DEPORTATION</div>
+   <h3>Deportation</h3>
+   <p>Millions of people were forced from their homes and sent to ghettos, concentration camps and killing centres.</p>
+  </article>
+  <article class="card">
+   <div class="micro">LIBERATION</div>
+   <h3>Survival and memory</h3>
+   <p>Allied troops liberated camps in 1944 and 1945. Survivors' testimonies remain essential to historical memory.</p>
+  </article>
+ </div>
+</section>
+
+<!-- 08 END AND LEGACY -->
+<section id="legacy" style="background:#151515">
+ <div class="section-head">
+  <div class="number">08 / THE END OF THE WAR</div>
+  <h2>A new world from the ruins.</h2>
+  <p class="intro">In 1945, the fighting ended. But the consequences of the war continued to shape the world for decades.</p>
+ </div>
+
+ <div class="image-grid">
+  <div class="image-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Berlin_1945_ruins.jpg" alt="Berlin after World War II">
+   <div class="caption">BERLIN / DESTRUCTION</div>
+  </div>
+  <div class="image-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hiroshima_aftermath.jpg" alt="Hiroshima after the atomic bombing">
+   <div class="caption">HIROSHIMA / AUGUST 1945</div>
+  </div>
+  <div class="image-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/United_Nations_Headquarters.jpg" alt="United Nations headquarters">
+   <div class="caption">UNITED NATIONS / 1945</div>
+  </div>
+ </div>
+
+ <div class="feature">
+  <div class="feature-copy">
+   <div class="micro">MAY—SEPTEMBER 1945</div>
+   <h3>The final months</h3>
+   <p>Germany surrendered in May 1945. In August, the United States dropped atomic bombs on Hiroshima and Nagasaki in Japan.</p>
+   <p>Japan announced its surrender on 15 August 1945. The formal surrender was signed on 2 September. World War II was over.</p>
+   <p>The war had destroyed cities, economies and communities. Millions of people had died, and millions more had lost their homes.</p>
+  </div>
+  <div class="feature-copy">
+   <div class="micro">24 OCTOBER 1945</div>
+   <h3>The United Nations</h3>
+   <p>After the war, 51 countries founded the United Nations (UN).</p>
+   <p>Its main goals were to protect peace, encourage cooperation between countries and prevent another global conflict.</p>
+   <p>It was an important attempt to build a safer international system after years of destruction.</p>
+  </div>
+ </div>
+
+ <div class="quote">
+  The end of a war does not automatically mean the beginning of peace.
+  <small>THE LEGACY OF 1939—1945</small>
+ </div>
+</section>
+
+<!-- 09 VOCABULARY -->
+<section>
+ <div class="section-head">
+  <div class="number">09 / ENGLISH TOOLKIT</div>
+  <h2>Key vocabulary.</h2>
+  <p class="intro">Some important English words to understand the history of World War II.</p>
+ </div>
+
+ <table class="vocab">
+  <thead><tr><th>ENGLISH</th><th>MEANING</th></tr></thead>
+  <tbody>
+   <tr><td>Reparations</td><td>Money paid by a defeated country for war damages.</td></tr>
+   <tr><td>Appeasement</td><td>Giving concessions to an aggressive country to avoid war.</td></tr>
+   <tr><td>Blitzkrieg</td><td>"Lightning war": a fast military attack using tanks, aircraft and soldiers.</td></tr>
+   <tr><td>Evacuation</td><td>Moving people away from a dangerous place.</td></tr>
+   <tr><td>Turning point</td><td>An event that changes the direction of a conflict.</td></tr>
+   <tr><td>Armistice</td><td>An agreement to stop fighting.</td></tr>
+   <tr><td>Occupation</td><td>Control of a country or territory by a foreign army.</td></tr>
+   <tr><td>Resistance</td><td>Organised opposition against an occupying power or regime.</td></tr>
+   <tr><td>Genocide</td><td>The deliberate destruction of a national, ethnic, racial or religious group.</td></tr>
+   <tr><td>Legacy</td><td>The effects or results left by an event in the past.</td></tr>
+  </tbody>
+ </table>
+</section>
+
+<!-- FINAL REFLECTION -->
+<section id="reflection">
+ <div class="reflection">
+  <div class="number">10 / THINK ABOUT IT</div>
+  <h2>Has humanity learned from history?</h2>
+  <p>The Second World War ended more than eighty years ago. The United Nations was created to protect peace, but wars, discrimination and violence still exist today.</p>
+  <p style="margin-top:15px">History cannot change the past. But it can help us understand the present and make better choices for the future.</p>
+  <button onclick="showReflection()">REVEAL THE FINAL QUESTION →</button>
+  <div id="reflectionAnswer">
+   <h3 class="gold">What does peace really mean?</h3>
+   <p>Is peace simply the absence of war, or does it also require freedom, respect, equality and justice? The answer is a responsibility shared by every generation.</p>
+  </div>
+ </div>
 </section>
 
 <footer>
-  <span>THE SECOND WORLD WAR / DIGITAL ARCHIVE</span>
-  <a href="index.html">← BACK TO HOMEPAGE</a>
+ <div>WAR / MEMORY / PEACE — DIGITAL EXHIBITION</div>
+ <div>HISTORY / 1939—1945</div>
+ <a href="index.html">← BACK TO THE PROJECT</a>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-// MENU MOBILE
-function toggleMenu(){
-  document.getElementById("navlinks").classList.toggle("open");
-}
-
-// TIMELINE
-const times=[
-  ["1939 — The Beginning","Historical information, images and documents for this period will be added here."],
-  ["1940 — The War Expands","Historical information, images and documents for this period will be added here."],
-  ["1941 — Global Conflict","Historical information, images and documents for this period will be added here."],
-  ["1942–1943 — Turning Points","Historical information, images and documents for this period will be added here."],
-  ["1944 — Liberation","Historical information, images and documents for this period will be added here."],
-  ["1945 — The End","Historical information, images and documents for this period will be added here."]
+const years=[
+ {
+  label:"SEPTEMBER 1939",
+  title:"The invasion of Poland",
+  text:"Germany invaded Poland on 1 September 1939. Britain and France declared war on Germany on 3 September. The conflict had begun."
+ },
+ {
+  label:"1940",
+  title:"The fall of Western Europe",
+  text:"Germany conquered Denmark, Norway, Belgium, the Netherlands and France. More than 330,000 Allied soldiers were evacuated from Dunkirk. Britain continued to resist during the Battle of Britain."
+ },
+ {
+  label:"1941",
+  title:"The war becomes global",
+  text:"Germany invaded the Soviet Union in June. On 7 December, Japan attacked Pearl Harbor. The United States entered the war on the side of the Allies."
+ },
+ {
+  label:"1942—1943",
+  title:"The turning points",
+  text:"The battles of Midway, El Alamein and Stalingrad changed the direction of the war. The Axis powers began to lose ground. In 1943, the Allies invaded Italy."
+ },
+ {
+  label:"6 JUNE 1944",
+  title:"D-Day: the liberation of Western Europe",
+  text:"Allied forces landed in Normandy, France. This operation opened a major front in Western Europe and began the liberation of Nazi-occupied territories."
+ },
+ {
+  label:"1945",
+  title:"The end of the conflict",
+  text:"Germany surrendered in May. After the atomic bombings of Hiroshima and Nagasaki, Japan announced its surrender in August. The war officially ended in September."
+ }
 ];
 
-function showTime(index,button){
-  document.querySelectorAll(".time-card").forEach(el=>el.classList.remove("active"));
-  button.classList.add("active");
-  document.getElementById("timeTitle").textContent=times[index][0];
-  document.getElementById("timeText").textContent=times[index][1];
-  document.getElementById("timePanel").classList.add("show");
+function showYear(index,button){
+ document.querySelectorAll(".time").forEach(el=>el.classList.remove("active"));
+ button.classList.add("active");
+ document.getElementById("yearLabel").textContent=years[index].label;
+ document.getElementById("yearTitle").textContent=years[index].title;
+ document.getElementById("yearText").textContent=years[index].text;
 }
 
+const people=[
+ {
+  label:"ON THE FRONT LINE",
+  title:"The life of a soldier",
+  text:"Soldiers lived in dangerous conditions. They faced cold, hunger, fear and the constant risk of death. Many were far away from their families for years.",
+  text2:"Medical care was often limited, and physical and psychological injuries could last long after the war ended.",
+  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Normandy_landings.jpg"
+ },
+ {
+  label:"THE HOME FRONT",
+  title:"The life of civilians",
+  text:"Civilians faced bombing, food shortages, rationing and the destruction of their homes. Cities became targets, and daily life was often controlled by the needs of war.",
+  text2:"Many people had to leave their homes. Women also took on new jobs in factories, hospitals and transport services.",
+  image:"https://commons.wikimedia.org/wiki/Special:FilePath/WWII_London_Blitz_East_London.jpg"
+ },
+ {
+  label:"A LOST CHILDHOOD",
+  title:"Children in wartime",
+  text:"Millions of children experienced fear, hunger and separation from their families. Some were evacuated from cities to safer areas.",
+  text2:"Many lost their homes, their schools or their parents. For a whole generation, childhood was marked by war.",
+  image:"https://commons.wikimedia.org/wiki/Special:FilePath/Children_in_the_Blitz.jpg"
+ }
+];
+
+function showPeople(index,button){
+ document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
+ button.classList.add("active");
+ const p=people[index];
+ document.getElementById("peopleLabel").textContent=p.label;
+ document.getElementById("peopleTitle").textContent=p.title;
+ document.getElementById("peopleText").textContent=p.text;
+ document.getElementById("peopleText2").textContent=p.text2;
+ document.getElementById("peopleImage").src=p.image;
+}
+
+function showReflection(){
+ const el=document.getElementById("reflectionAnswer");
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navlinks").classList.remove("open");
+ });
+});
+
 // INTERACTIVE MAP
-const map=L.map("warMap").setView([35,15],2);
+const map=L.map("warMap",{scrollWheelZoom:false}).setView([30,15],2);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  attribution:'&copy; OpenStreetMap contributors'
+ attribution:'&copy; OpenStreetMap contributors',
+ maxZoom:18
 }).addTo(map);
 
 const places=[
-  {name:"Europe",coords:[50,15],description:"Dedicated historical section for this geographical area."},
-  {name:"North Africa",coords:[28,15],description:"Dedicated historical section for this geographical area."},
-  {name:"Eastern Front",coords:[52,35],description:"Dedicated historical section for this geographical area."},
-  {name:"Pacific",coords:[10,145],description:"Dedicated historical section for this geographical area."},
-  {name:"Normandy",coords:[49.3,-0.7],description:"Dedicated historical section for this geographical area."},
-  {name:"Berlin",coords:[52.52,13.4],description:"Dedicated historical section for this geographical area."},
-  {name:"Hiroshima",coords:[34.39,132.45],description:"Dedicated historical section for this geographical area."}
+ {
+  name:"POLAND",
+  date:"1 SEPTEMBER 1939",
+  coords:[52.23,21.01],
+  text:"Germany invaded Poland, starting the European war. The country was later occupied and divided between Nazi Germany and the Soviet Union."
+ },
+ {
+  name:"DUNKIRK",
+  date:"MAY—JUNE 1940",
+  coords:[51.03,2.38],
+  text:"More than 330,000 Allied soldiers were evacuated from the beaches of Dunkirk and rescued across the English Channel."
+ },
+ {
+  name:"PEARL HARBOR",
+  date:"7 DECEMBER 1941",
+  coords:[21.36,-157.95],
+  text:"Japan attacked the American naval base in Hawaii. The United States entered World War II the following day."
+ },
+ {
+  name:"MIDWAY",
+  date:"JUNE 1942",
+  coords:[28.2,-177.35],
+  text:"The American victory at Midway stopped Japanese expansion in the Pacific and became a major turning point."
+ },
+ {
+  name:"EL ALAMEIN",
+  date:"OCTOBER—NOVEMBER 1942",
+  coords:[30.83,28.95],
+  text:"British and Commonwealth forces defeated the Axis army in North Africa. The victory protected an important route through the Suez Canal."
+ },
+ {
+  name:"STALINGRAD",
+  date:"1942—1943",
+  coords:[48.71,44.51],
+  text:"The Soviet victory destroyed a large German force and forced Germany onto the defensive on the Eastern Front."
+ },
+ {
+  name:"NORMANDY",
+  date:"6 JUNE 1944",
+  coords:[49.34,-0.55],
+  text:"Allied forces landed on the beaches of Normandy in Operation Overlord. The invasion began the liberation of Western Europe."
+ },
+ {
+  name:"AUSCHWITZ",
+  date:"LIBERATED JANUARY 1945",
+  coords:[50.03,19.20],
+  text:"Auschwitz was the largest Nazi concentration and extermination camp complex. Soviet troops liberated it in January 1945."
+ },
+ {
+  name:"HIROSHIMA",
+  date:"6 AUGUST 1945",
+  coords:[34.39,132.45],
+  text:"The United States dropped an atomic bomb on Hiroshima. The city suffered enormous destruction and loss of life."
+ }
 ];
 
 places.forEach(place=>{
-  const marker=L.marker(place.coords).addTo(map);
-  marker.bindPopup("<strong>"+place.name+"</strong><br><a href='#mapDetails'>Explore section</a>");
-  marker.on("click",()=>{
-    document.getElementById("mapTitle").textContent=place.name;
-    document.getElementById("mapText").textContent=place.description;
-  });
+ const marker=L.circleMarker(place.coords,{
+  radius:7,
+  color:"#d0a56b",
+  fillColor:"#a64b40",
+  fillOpacity:1,
+  weight:2
+ }).addTo(map);
+
+ marker.bindPopup("<strong>"+place.name+"</strong><br>"+place.date);
+
+ marker.on("click",()=>{
+  document.getElementById("mapDate").textContent=place.date;
+  document.getElementById("mapTitle").textContent=place.name;
+  document.getElementById("mapText").textContent=place.text;
+ });
 });
 
-// LIFE TABS
-function openTab(id,button){
-  document.querySelectorAll(".tab-content").forEach(el=>el.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  button.classList.add("active");
-}
-
-// FINAL REFLECTION
-const reflections=[
-  "Peace is not guaranteed. It must be protected and built every day.",
-  "Freedom requires responsibility, courage and respect for others.",
-  "Every human life has value, regardless of nationality or background."
-];
-
-function reflect(index){
-  document.getElementById("reflection").textContent=reflections[index];
-}
-
-// SCROLL ANIMATIONS
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-    }
-  });
-},{threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+setTimeout(()=>map.invalidateSize(),300);
 </script>
 
 </body>
