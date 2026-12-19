@@ -4,55 +4,889 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRANÇAIS | Digital Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Français — Charles de Gaulle</title>
+<link rel="stylesheet" href="menu.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#101010;color:#e9e5dc;font-family:Inter,sans-serif;line-height:1.7}
-a{color:inherit;text-decoration:none}
-nav{position:fixed;top:0;width:100%;padding:18px 7%;background:#101010ed;border-bottom:1px solid #393632;z-index:10}
-nav a,.label{font:10px "DM Mono",monospace;letter-spacing:2px;color:#b39a70}
-.hero{min-height:85vh;display:flex;align-items:flex-end;padding:140px 9% 85px;background:linear-gradient(90deg,#000d,#0005),linear-gradient(0deg,#101010,transparent 70%),url("https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=85") center/cover}
-.content{max-width:800px}
-h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
-h1{font-size:clamp(55px,10vw,110px);line-height:1}
-h1 span{color:#9f2929}
-.hero p{margin-top:22px;color:#c1bdb5}
-section{padding:85px 9%;scroll-margin-top:70px}
-.label{color:#9f2929}
-h2{font-size:clamp(35px,5vw,55px);margin:12px 0}
-.placeholder{margin-top:30px;min-height:220px;background:#191919;border:1px dashed #51463b;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#99948b;font-size:13px}
-footer{padding:30px 9%;border-top:1px solid #393632;display:flex;justify-content:space-between;color:#99948b;font-size:10px}
-footer a{color:#b39a70}
-@media(max-width:600px){section{padding:65px 7%}.hero{padding:120px 7% 70px}footer{flex-direction:column;gap:12px}}
+:root {
+    --fr-bg: #101010;
+    --fr-panel: #191919;
+    --fr-panel2: #202020;
+    --fr-text: #e8e4dc;
+    --fr-muted: #a5a098;
+    --fr-red: #a63c36;
+    --fr-gold: #c3a36a;
+    --fr-line: #38342f;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--fr-bg);
+    color: var(--fr-text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.75;
+}
+
+.fr-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 45px 35px 90px;
+}
+
+.fr-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--fr-red);
+    margin-bottom: 18px;
+}
+
+.fr-hero {
+    position: relative;
+    padding: 65px 55px;
+    background:
+        linear-gradient(90deg, rgba(10,10,10,.96), rgba(10,10,10,.78)),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Charles_de_Gaulle_1942.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid var(--fr-line);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fr-hero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--fr-red);
+}
+
+.fr-hero-content {
+    position: relative;
+    max-width: 650px;
+}
+
+.fr-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+.fr-hero p {
+    color: #c2bdb5;
+    max-width: 540px;
+    font-size: 16px;
+}
+
+.fr-hero-tag {
+    display: inline-block;
+    border: 1px solid #6b3834;
+    color: #d78c83;
+    padding: 5px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.fr-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 20px 0 35px;
+    border-bottom: 1px solid var(--fr-line);
+}
+
+.fr-subnav a {
+    text-decoration: none;
+    color: var(--fr-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    border: 1px solid var(--fr-line);
+    padding: 7px 11px;
+    transition: .2s;
+}
+
+.fr-subnav a:hover {
+    color: white;
+    border-color: var(--fr-red);
+    background: #281918;
+}
+
+.fr-section {
+    padding-top: 65px;
+    scroll-margin-top: 30px;
+}
+
+.fr-section-label {
+    color: var(--fr-red);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.fr-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 42px);
+    font-weight: 500;
+    margin: 0 0 22px;
+    line-height: 1.2;
+}
+
+.fr-section p {
+    color: #c6c1b9;
+    max-width: 850px;
+}
+
+.fr-highlight {
+    border-left: 3px solid var(--fr-gold);
+    background: var(--fr-panel);
+    padding: 22px 26px;
+    margin: 28px 0;
+}
+
+.fr-highlight p {
+    margin: 0;
+    color: var(--fr-text);
+}
+
+.fr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.fr-card {
+    background: var(--fr-panel);
+    border: 1px solid var(--fr-line);
+    padding: 24px;
+}
+
+.fr-card-number {
+    font-family: 'DM Mono', monospace;
+    color: var(--fr-red);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.fr-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.fr-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.fr-quote {
+    margin: 35px 0;
+    padding: 35px;
+    background: #211a19;
+    border: 1px solid #50302c;
+    text-align: center;
+}
+
+.fr-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 4vw, 35px);
+    line-height: 1.4;
+    margin: 0 auto 15px;
+    max-width: 750px;
+    color: #eee5d9;
+}
+
+.fr-quote span {
+    font-family: 'DM Mono', monospace;
+    color: var(--fr-gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.fr-timeline {
+    position: relative;
+    margin: 35px 0 0 10px;
+    padding-left: 30px;
+    border-left: 1px solid #655047;
+}
+
+.fr-event {
+    position: relative;
+    padding: 0 0 32px 10px;
+}
+
+.fr-event::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 9px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--fr-red);
+    border: 2px solid var(--fr-bg);
+    box-shadow: 0 0 0 1px var(--fr-red);
+}
+
+.fr-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--fr-gold);
+    letter-spacing: 1px;
+}
+
+.fr-event h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+.fr-event p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.fr-vocab {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: var(--fr-panel);
+}
+
+.fr-vocab th, .fr-vocab td {
+    border-bottom: 1px solid var(--fr-line);
+    padding: 13px 16px;
+    text-align: left;
+}
+
+.fr-vocab th {
+    font-family: 'DM Mono', monospace;
+    color: var(--fr-gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.fr-vocab td:first-child {
+    color: #e5b3a9;
+    font-weight: 600;
+}
+
+.fr-vocab td {
+    font-size: 14px;
+    color: #c6c1b9;
+}
+
+.fr-quiz {
+    background: var(--fr-panel);
+    border: 1px solid var(--fr-line);
+    padding: 28px;
+    margin-top: 25px;
+}
+
+.fr-quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.fr-answer {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--fr-panel2);
+    border: 1px solid var(--fr-line);
+    color: var(--fr-text);
+    padding: 13px 16px;
+    margin: 9px 0;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.fr-answer:hover {
+    border-color: var(--fr-gold);
+    background: #29251f;
+}
+
+.fr-answer.correct {
+    border-color: #648b68;
+    background: #1d3022;
+}
+
+.fr-answer.wrong {
+    border-color: #a63c36;
+    background: #351e1c;
+}
+
+.fr-feedback {
+    min-height: 25px;
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--fr-gold);
+}
+
+.fr-footer {
+    margin-top: 75px;
+    padding-top: 25px;
+    border-top: 1px solid var(--fr-line);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #77716a;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.fr-source {
+    color: #b7a17c;
+    text-decoration: none;
+    border-bottom: 1px solid #66543b;
+}
+
+.fr-source:hover { color: white; }
+
+@media (max-width: 700px) {
+    .fr-page { padding: 25px 17px 60px; }
+    .fr-hero { padding: 45px 25px; min-height: 330px; }
+    .fr-grid { grid-template-columns: 1fr; }
+    .fr-section { padding-top: 48px; }
+    .fr-vocab th, .fr-vocab td { padding: 10px 8px; }
+}
 </style>
-  <link rel="stylesheet" href="menu.css">
+
 <script src="menu.js" defer></script>
 </head>
+
 <body>
 
-<nav><a href="index.html">← WAR / MEMORY / PEACE</a></nav>
+<main class="fr-page">
 
-<header class="hero">
-<div class="content">
-<div class="label">ARCHIVE NUMÉRIQUE / FRANÇAIS</div>
-<h1>LA MÉMOIRE<br>DU <span>MONDE.</span></h1>
-<p>Une section dédiée à la langue et à la culture française.</p>
-</div>
-</header>
+    <header class="fr-hero">
+        <div class="fr-hero-content">
+            <div class="fr-hero-tag">Histoire · Seconde Guerre mondiale</div>
+            <div class="fr-eyebrow">Dossier historique / 1940–1946</div>
+            <h1>Charles<br>de Gaulle</h1>
+            <p>
+                L'homme qui a refusé la défaite et qui est devenu
+                le symbole de la France libre.
+            </p>
+        </div>
+    </header>
 
-<section id="content">
-<div class="label">01 / FRANÇAIS</div>
-<h2>Contenu à développer</h2>
-<p style="color:#99948b">Cette section sera complétée avec les contenus que nous ajouterons ultérieurement.</p>
-<div class="placeholder">ESPACE RÉSERVÉ AUX CONTENUS, IMAGES ET APPROFONDISSEMENTS</div>
-</section>
+    <div class="fr-subnav">
+        <a href="#biographie">BIOGRAPHIE</a>
+        <a href="#1940">1940</a>
+        <a href="#appel">L'APPEL</a>
+        <a href="#resistance">LA RÉSISTANCE</a>
+        <a href="#liberation">LA LIBÉRATION</a>
+        <a href="#chronologie">CHRONOLOGIE</a>
+        <a href="#vocabulaire">VOCABULAIRE</a>
+        <a href="#quiz">QUIZ</a>
+    </div>
 
-<footer>
-<span>FRANÇAIS / DIGITAL ARCHIVE</span>
-<a href="index.html">← BACK TO HOMEPAGE</a>
-</footer>
+    <section class="fr-section" id="biographie">
+        <div class="fr-section-label">01 / Présentation</div>
+        <h2>Qui était Charles de Gaulle ?</h2>
+
+        <p>
+            Charles de Gaulle est né le 22 novembre 1890 à Lille,
+            en France. C'était un général et un homme politique français.
+            Il est devenu l'une des personnes les plus importantes
+            de l'histoire de son pays.
+        </p>
+
+        <p>
+            Dès son jeune âge, il a choisi une carrière militaire.
+            Il a étudié à l'École spéciale militaire de Saint-Cyr
+            et il a terminé ses études en 1912.
+        </p>
+
+        <p>
+            Pendant la Première Guerre mondiale, il a combattu dans
+            l'armée française. Il a été blessé plusieurs fois et,
+            le 2 mars 1916, pendant la bataille de Verdun,
+            il a été fait prisonnier par les Allemands.
+            Il a essayé de s'évader plusieurs fois, mais il est
+            resté prisonnier jusqu'à la fin de la guerre.
+        </p>
+
+        <div class="fr-highlight">
+            <p>
+                <strong>À retenir :</strong> avant de devenir le symbole
+                de la Résistance française, de Gaulle était déjà un
+                militaire expérimenté, marqué par les deux guerres mondiales.
+            </p>
+        </div>
+    </section>
+
+    <section class="fr-section" id="1940">
+        <div class="fr-section-label">02 / Le contexte historique</div>
+        <h2>La France en 1940</h2>
+
+        <p>
+            En mai et juin 1940, l'armée allemande attaque la France.
+            Les forces françaises ne réussissent pas à arrêter l'invasion.
+            Le 14 juin, les soldats allemands entrent dans Paris.
+        </p>
+
+        <p>
+            Le gouvernement français est en crise. Le maréchal
+            Philippe Pétain devient chef du gouvernement et demande
+            un armistice à l'Allemagne. Cela signifie que la France
+            accepte d'arrêter les combats.
+        </p>
+
+        <p>
+            Mais Charles de Gaulle n'accepte pas cette décision.
+            Il pense que la France doit continuer la guerre aux côtés
+            du Royaume-Uni et des autres Alliés.
+        </p>
+
+        <div class="fr-grid">
+            <article class="fr-card">
+                <div class="fr-card-number">01 — PÉTAIN</div>
+                <h3>L'armistice</h3>
+                <p>
+                    Le gouvernement de Pétain choisit d'arrêter les combats
+                    et de signer l'armistice avec l'Allemagne.
+                </p>
+            </article>
+
+            <article class="fr-card">
+                <div class="fr-card-number">02 — DE GAULLE</div>
+                <h3>La résistance</h3>
+                <p>
+                    De Gaulle refuse la capitulation et veut continuer
+                    la lutte contre l'Allemagne nazie.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="fr-section" id="appel">
+        <div class="fr-section-label">03 / 18 juin 1940</div>
+        <h2>L'Appel du 18 juin</h2>
+
+        <p>
+            Le 17 juin 1940, Charles de Gaulle arrive à Londres.
+            Le lendemain, il parle à la radio britannique BBC.
+            Dans son discours, il demande aux soldats, aux officiers
+            et aux Français qui le peuvent de continuer à se battre.
+        </p>
+
+        <p>
+            Son message est clair : la France a perdu une bataille,
+            mais elle n'a pas encore perdu la guerre. Il veut donner
+            de l'espoir aux Français et montrer que la résistance
+            est encore possible.
+        </p>
+
+        <div class="fr-quote">
+            <blockquote>
+                « La flamme de la résistance française ne doit pas
+                s'éteindre et ne s'éteindra pas. »
+            </blockquote>
+            <span>Charles de Gaulle · Appel du 18 juin 1940</span>
+        </div>
+
+        <p>
+            Cet appel est devenu un symbole très important de l'histoire
+            française. Il faut cependant savoir que peu de personnes
+            l'ont entendu en direct. Sa portée historique est devenue
+            beaucoup plus grande avec le temps.
+        </p>
+    </section>
+
+    <section class="fr-section" id="resistance">
+        <div class="fr-section-label">04 / Continuer le combat</div>
+        <h2>La France libre et la Résistance</h2>
+
+        <p>
+            Après son appel, de Gaulle commence à organiser la France libre,
+            un mouvement politique et militaire qui veut continuer
+            la guerre contre l'Allemagne nazie.
+        </p>
+
+        <p>
+            Avec le soutien du Premier ministre britannique Winston Churchill,
+            il organise les Forces françaises libres. Des soldats,
+            des volontaires et des Français vivant à l'étranger
+            rejoignent progressivement ce mouvement.
+        </p>
+
+        <p>
+            En France, d'autres hommes et femmes résistent aussi
+            à l'occupation allemande. Ils distribuent des journaux
+            clandestins, transmettent des informations, aident les
+            personnes persécutées et organisent des actions contre
+            l'occupant.
+        </p>
+
+        <div class="fr-highlight">
+            <p>
+                <strong>Un point important :</strong> Charles de Gaulle
+                devient le chef de la France libre, mais la Résistance
+                est aussi le résultat du courage de nombreux Français,
+                organisés dans différents réseaux et mouvements.
+            </p>
+        </div>
+    </section>
+
+    <section class="fr-section" id="liberation">
+        <div class="fr-section-label">05 / 1944–1946</div>
+        <h2>La Libération et l'après-guerre</h2>
+
+        <p>
+            En 1944, les Alliés avancent en France et l'occupation
+            allemande commence à prendre fin. Le 25 août 1944,
+            Paris est libérée. Charles de Gaulle entre dans la capitale
+            et il est accueilli par une foule immense.
+        </p>
+
+        <p>
+            Le 9 septembre 1944, il devient le chef du Gouvernement
+            provisoire de la République française. Son objectif est
+            de reconstruire le pays, de rétablir les institutions
+            et de remettre la France sur pied après la guerre.
+        </p>
+
+        <p>
+            Mais il a des désaccords avec l'Assemblée constituante
+            sur l'organisation politique du pays. Le 20 janvier 1946,
+            il décide donc de démissionner.
+        </p>
+
+        <div class="fr-grid">
+            <article class="fr-card">
+                <div class="fr-card-number">25 AOÛT 1944</div>
+                <h3>Paris libérée</h3>
+                <p>
+                    La capitale française est libérée de l'occupation
+                    allemande.
+                </p>
+            </article>
+
+            <article class="fr-card">
+                <div class="fr-card-number">20 JANVIER 1946</div>
+                <h3>La démission</h3>
+                <p>
+                    De Gaulle quitte la direction du Gouvernement provisoire
+                    à cause de désaccords politiques.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="fr-section" id="chronologie">
+        <div class="fr-section-label">06 / Repères historiques</div>
+        <h2>Chronologie</h2>
+
+        <div class="fr-timeline">
+
+            <div class="fr-event">
+                <div class="fr-date">22 NOVEMBRE 1890</div>
+                <h3>Naissance à Lille</h3>
+                <p>Charles de Gaulle naît dans le nord de la France.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">1912</div>
+                <h3>Fin des études militaires</h3>
+                <p>Il termine sa formation à l'école de Saint-Cyr.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">2 MARS 1916</div>
+                <h3>Prisonnier à Verdun</h3>
+                <p>Il est capturé par les Allemands pendant la Première Guerre mondiale.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">17 JUIN 1940</div>
+                <h3>Arrivée à Londres</h3>
+                <p>Il quitte la France pour continuer la lutte depuis le Royaume-Uni.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">18 JUIN 1940</div>
+                <h3>L'Appel à la résistance</h3>
+                <p>Il parle aux Français sur les ondes de la BBC.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">25 AOÛT 1944</div>
+                <h3>Libération de Paris</h3>
+                <p>De Gaulle entre dans la capitale libérée.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">9 SEPTEMBRE 1944</div>
+                <h3>Gouvernement provisoire</h3>
+                <p>Il dirige le Gouvernement provisoire de la République française.</p>
+            </div>
+
+            <div class="fr-event">
+                <div class="fr-date">20 JANVIER 1946</div>
+                <h3>Démission</h3>
+                <p>Il quitte la direction du Gouvernement provisoire.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="fr-section" id="vocabulaire">
+        <div class="fr-section-label">07 / Pour comprendre</div>
+        <h2>Vocabulaire essentiel</h2>
+
+        <p>
+            Quelques mots importants pour comprendre l'histoire
+            de Charles de Gaulle et la Seconde Guerre mondiale.
+        </p>
+
+        <table class="fr-vocab">
+            <thead>
+                <tr>
+                    <th>Français</th>
+                    <th>Italiano</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>La guerre</td><td>La guerra</td></tr>
+                <tr><td>Un général</td><td>Un generale</td></tr>
+                <tr><td>Un prisonnier</td><td>Un prigioniero</td></tr>
+                <tr><td>L'armistice</td><td>L'armistizio</td></tr>
+                <tr><td>La résistance</td><td>La resistenza</td></tr>
+                <tr><td>La défaite</td><td>La sconfitta</td></tr>
+                <tr><td>Les Alliés</td><td>Gli Alleati</td></tr>
+                <tr><td>L'occupation</td><td>L'occupazione</td></tr>
+                <tr><td>La libération</td><td>La liberazione</td></tr>
+                <tr><td>Reconstruire</td><td>Ricostruire</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="fr-section" id="quiz">
+        <div class="fr-section-label">08 / Vérifie tes connaissances</div>
+        <h2>Petit quiz</h2>
+
+        <p>
+            Réponds aux questions pour vérifier ce que tu as appris.
+        </p>
+
+        <div class="fr-quiz">
+            <p class="fr-quiz-question" id="fr-question">
+                1. Quand Charles de Gaulle est-il né ?
+            </p>
+
+            <div id="fr-answers">
+                <button class="fr-answer" onclick="frCheck(this, false)">
+                    Le 18 juin 1940
+                </button>
+                <button class="fr-answer" onclick="frCheck(this, true)">
+                    Le 22 novembre 1890
+                </button>
+                <button class="fr-answer" onclick="frCheck(this, false)">
+                    Le 25 août 1944
+                </button>
+            </div>
+
+            <div class="fr-feedback" id="fr-feedback"></div>
+            <button class="fr-answer" id="fr-next" onclick="frNext()" style="display:none; text-align:center; border-color:#a63c36;">
+                Question suivante →
+            </button>
+        </div>
+    </section>
+
+    <section class="fr-section">
+        <div class="fr-section-label">09 / Conclusion</div>
+        <h2>Pourquoi est-il important ?</h2>
+
+        <p>
+            Charles de Gaulle est devenu un symbole de courage et
+            de résistance pendant la Seconde Guerre mondiale.
+            Son appel du 18 juin 1940 a représenté l'espoir d'une
+            France qui refusait de se rendre.
+        </p>
+
+        <p>
+            Son histoire montre qu'en période de crise, les choix
+            politiques et le courage individuel peuvent avoir
+            une grande importance. Mais elle rappelle aussi que
+            la liberté est souvent le résultat de l'engagement
+            de nombreuses personnes.
+        </p>
+    </section>
+
+    <footer class="fr-footer">
+        <span>ARCHIVES — FRANÇAIS</span>
+        <span>CHARLES DE GAULLE / 1890–1970</span>
+        <span>HISTOIRE & MÉMOIRE</span>
+    </footer>
+
+</main>
+
+<script>
+const frQuestions = [
+    {
+        question: "1. Quand Charles de Gaulle est-il né ?",
+        answers: [
+            "Le 18 juin 1940",
+            "Le 22 novembre 1890",
+            "Le 25 août 1944"
+        ],
+        correct: 1,
+        explanation: "Exact ! Il est né à Lille le 22 novembre 1890."
+    },
+    {
+        question: "2. Où de Gaulle a-t-il lancé son appel du 18 juin ?",
+        answers: [
+            "À Paris",
+            "À Rome",
+            "À Londres, sur la BBC"
+        ],
+        correct: 2,
+        explanation: "Exact ! Il a parlé depuis Londres, sur la radio BBC."
+    },
+    {
+        question: "3. Que voulait-il faire en 1940 ?",
+        answers: [
+            "Continuer la guerre contre l'Allemagne nazie",
+            "Signer un traité avec l'Allemagne",
+            "Quitter définitivement la politique"
+        ],
+        correct: 0,
+        explanation: "Exact ! Il voulait continuer la lutte avec les Alliés."
+    },
+    {
+        question: "4. Quand Paris a-t-elle été libérée ?",
+        answers: [
+            "Le 18 juin 1940",
+            "Le 25 août 1944",
+            "Le 20 janvier 1946"
+        ],
+        correct: 1,
+        explanation: "Exact ! Paris a été libérée le 25 août 1944."
+    },
+    {
+        question: "5. Quand de Gaulle a-t-il démissionné ?",
+        answers: [
+            "Le 20 janvier 1946",
+            "Le 22 novembre 1890",
+            "Le 2 mars 1916"
+        ],
+        correct: 0,
+        explanation: "Exact ! Il a démissionné le 20 janvier 1946."
+    }
+];
+
+let frCurrent = 0;
+let frScore = 0;
+let frAnswered = false;
+
+function frLoad() {
+    const q = frQuestions[frCurrent];
+    document.getElementById("fr-question").textContent = q.question;
+
+    const container = document.getElementById("fr-answers");
+    container.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "fr-answer";
+        button.textContent = answer;
+        button.onclick = () => frCheck(button, index === q.correct);
+        container.appendChild(button);
+    });
+
+    document.getElementById("fr-feedback").textContent = "";
+    document.getElementById("fr-next").style.display = "none";
+    document.getElementById("fr-next").textContent =
+        frCurrent === frQuestions.length - 1 ? "Voir le résultat →" : "Question suivante →";
+
+    frAnswered = false;
+}
+
+function frCheck(button, correct) {
+    if (frAnswered) return;
+    frAnswered = true;
+
+    const q = frQuestions[frCurrent];
+    const buttons = document.querySelectorAll("#fr-answers .fr-answer");
+
+    buttons.forEach((b, index) => {
+        b.disabled = true;
+        if (index === q.correct) b.classList.add("correct");
+    });
+
+    if (correct) {
+        frScore++;
+        document.getElementById("fr-feedback").textContent = "✓ " + q.explanation;
+    } else {
+        button.classList.add("wrong");
+        document.getElementById("fr-feedback").textContent =
+            "✗ Pas exactement. " + q.explanation;
+    }
+
+    document.getElementById("fr-next").style.display = "block";
+}
+
+function frNext() {
+    frCurrent++;
+
+    if (frCurrent >= frQuestions.length) {
+        document.getElementById("fr-question").textContent =
+            "Quiz terminé ! Ton résultat : " + frScore + " / " + frQuestions.length;
+
+        document.getElementById("fr-answers").innerHTML = "";
+        document.getElementById("fr-feedback").textContent =
+            frScore === 5
+            ? "Excellent ! Tu connais très bien l'histoire de Charles de Gaulle."
+            : frScore >= 3
+            ? "Bon travail ! Tu peux encore améliorer tes connaissances."
+            : "Relis la page et essaie encore !";
+
+        const next = document.getElementById("fr-next");
+        next.textContent = "Recommencer le quiz ↻";
+        next.onclick = () => {
+            frCurrent = 0;
+            frScore = 0;
+            frLoad();
+            next.onclick = frNext;
+        };
+        return;
+    }
+
+    frLoad();
+}
+</script>
 
 </body>
 </html>
