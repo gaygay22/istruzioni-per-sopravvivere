@@ -1,426 +1,1099 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INTERNATIONAL COOPERATION | Digital Archive</title>
+<title>Economia — Organizzazioni internazionali</title>
+<link rel="stylesheet" href="menu.css">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --bg:#101010;
-  --panel:#191919;
-  --panel2:#222;
-  --text:#e9e5dc;
-  --muted:#99948b;
-  --red:#9f2929;
-  --gold:#b39a70;
-  --line:#393632;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  line-height:1.7;
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-nav{
-  position:fixed;top:0;left:0;width:100%;z-index:100;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:17px 6%;background:rgba(12,12,12,.94);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);
-}
-.logo{
-  font-family:"DM Mono",monospace;font-size:11px;
-  letter-spacing:2px;color:var(--gold);
-}
-.navlinks{display:flex;gap:22px}
-.navlinks a{font-size:10px;letter-spacing:1px;color:var(--muted)}
-.navlinks a:hover{color:white}
-.menu{
-  display:none;background:none;border:1px solid var(--line);
-  padding:7px 12px;color:white;
-}
-.hero{
-  min-height:95vh;display:flex;align-items:flex-end;
-  padding:150px 9% 90px;position:relative;
-  background:
-  linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.35)),
-  linear-gradient(0deg,#101010,transparent 65%),
-  url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=2000&q=85") center/cover;
-}
-.hero-content{max-width:850px}
-.eyebrow,.number,.micro{
-  font-family:"DM Mono",monospace;
-  color:var(--gold);font-size:10px;letter-spacing:3px;
-}
-h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
-.hero h1{
-  font-size:clamp(50px,9vw,112px);
-  line-height:.98;margin:25px 0;
-}
-.hero h1 span{color:var(--red)}
-.hero p{max-width:580px;color:#c1bdb5;font-size:14px}
-.cta{
-  display:inline-block;margin-top:35px;padding:14px 23px;
-  border:1px solid var(--red);font-size:10px;letter-spacing:2px;
-  transition:.3s;
-}
-.cta:hover{background:var(--red)}
-section{padding:100px 9%;scroll-margin-top:70px}
-.section-head{margin-bottom:40px}
-.number{color:var(--red)}
-h2{font-size:clamp(36px,5vw,58px);line-height:1.1;margin-top:10px}
-.intro{color:var(--muted);max-width:680px;margin-top:14px;font-size:13px}
-.divider{height:1px;background:var(--line);margin:30px 0}
-
-/* LAW */
-.law-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:15px;margin-top:35px;
-}
-.law-card{
-  min-height:190px;background:var(--panel);
-  border:1px solid var(--line);padding:25px;
-  cursor:pointer;transition:.3s;
-}
-.law-card:hover,.law-card.active{
-  border-color:var(--red);transform:translateY(-4px);
-}
-.law-card strong{
-  display:block;font-family:"Playfair Display",serif;
-  font-size:25px;margin:12px 0;
-}
-.law-card p{font-size:12px;color:var(--muted)}
-.law-detail{
-  display:none;margin-top:18px;padding:25px;
-  background:var(--panel2);border-left:3px solid var(--red);
-}
-.law-detail.show{display:block;animation:fade .3s}
-.law-detail h3{font-size:25px}
-.law-detail p{font-size:13px;color:var(--muted);margin-top:10px}
-
-/* ORGANIZATIONS */
-.organizations{
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:20px;margin-top:35px;
-}
-.org-card{
-  min-height:320px;padding:30px;
-  border:1px solid var(--line);background:var(--panel);
-  position:relative;overflow:hidden;
-  cursor:pointer;transition:.3s;
-}
-.org-card:hover{border-color:var(--gold);transform:translateY(-4px)}
-.org-symbol{
-  font-family:"Playfair Display",serif;
-  font-size:65px;color:var(--red);line-height:1;
-}
-.org-card h3{font-size:32px;margin:20px 0 8px}
-.org-card p{font-size:12px;color:var(--muted)}
-.org-more{
-  display:none;margin-top:20px;padding-top:18px;
-  border-top:1px solid var(--line);
-  font-size:13px;color:#c9c1b4;
-}
-.org-card.open .org-more{display:block}
-.org-card .hint{
-  position:absolute;bottom:22px;right:25px;
-  color:var(--gold);font:10px "DM Mono",monospace;
-  letter-spacing:1px;
+:root {
+  --bg: #101010;
+  --panel: #191919;
+  --panel2: #202020;
+  --text: #e8e4dc;
+  --muted: #aaa49a;
+  --red: #9e3434;
+  --red-light: #c65a50;
+  --gold: #b69a67;
+  --line: #383532;
 }
 
-/* COOPERATION */
-.comparison{
-  margin-top:35px;border:1px solid var(--line);
-  background:var(--panel);
-}
-.compare-buttons{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.compare-buttons button{
-  flex:1;padding:20px 12px;background:none;
-  color:var(--muted);border:0;cursor:pointer;
-  font-size:10px;letter-spacing:1px;
-}
-.compare-buttons button.active{
-  background:#29201c;color:var(--gold);
-  box-shadow:inset 0 -2px var(--red);
-}
-.compare-content{padding:35px;min-height:180px}
-.compare-content h3{font-size:30px}
-.compare-content p{color:var(--muted);font-size:13px;margin-top:12px}
+* { box-sizing: border-box; }
 
-/* FINAL */
-.final{
-  text-align:center;
-  background:linear-gradient(180deg,#101010,#211515);
-}
-.final h2{max-width:800px;margin:20px auto}
-.final p{max-width:650px;margin:15px auto;color:var(--muted);font-size:13px}
-.question{
-  max-width:650px;margin:40px auto 0;
-  background:var(--panel);border:1px solid var(--line);padding:30px;
-}
-.question button{
-  margin:8px;padding:12px 18px;
-  background:transparent;border:1px solid var(--line);
-  color:white;cursor:pointer;font-size:11px;
-}
-.question button:hover{background:var(--red)}
-#answer{margin-top:20px;color:var(--gold);min-height:30px}
-footer{
-  padding:30px 9%;border-top:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  color:var(--muted);font-size:10px;letter-spacing:1px;
-}
-footer a{color:var(--gold)}
-.reveal{opacity:0;transform:translateY(20px);transition:.7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+html { scroll-behavior: smooth; }
 
-@media(max-width:750px){
-  .law-grid{grid-template-columns:1fr}
-  .organizations{grid-template-columns:1fr}
-  .navlinks{
-    display:none;position:absolute;top:60px;left:0;
-    width:100%;background:#111;padding:20px;
-    flex-direction:column;
-  }
-  .navlinks.open{display:flex}
-  .menu{display:block}
-  section{padding:75px 7%}
-  .hero{padding:130px 7% 75px}
-  footer{flex-direction:column;gap:12px}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+.econ-page {
+  width: min(1120px, 91%);
+  margin: auto;
+  padding-bottom: 90px;
+}
+
+.econ-kicker {
+  color: var(--red-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.econ-hero {
+  min-height: 590px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 75px 0 65px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.econ-hero::before {
+  content: "WORLD";
+  position: absolute;
+  right: -25px;
+  top: 35px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(100px, 22vw, 260px);
+  color: rgba(255,255,255,.025);
+  pointer-events: none;
+}
+
+.econ-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 8vw, 86px);
+  line-height: 1.04;
+  font-weight: 500;
+  max-width: 850px;
+  margin: 22px 0;
+  position: relative;
+}
+
+.econ-hero h1 span { color: var(--red-light); }
+
+.econ-hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.econ-meta {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.econ-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 65px;
+}
+
+.econ-subnav a {
+  text-decoration: none;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.econ-subnav a:hover {
+  border-color: var(--red-light);
+  color: white;
+}
+
+.econ-section {
+  padding: 65px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 30px;
+}
+
+.econ-section-head {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.econ-number {
+  color: var(--red-light);
+  font: 13px 'DM Mono', monospace;
+  padding-top: 10px;
+}
+
+.econ-section h2 {
+  font: 500 clamp(30px, 5vw, 48px)/1.15 'Playfair Display', serif;
+  margin: 0;
+}
+
+.econ-section h3 {
+  font: 500 25px 'Playfair Display', serif;
+  margin: 0 0 15px;
+}
+
+.econ-section p { color: #c6c1b8; }
+
+.econ-lead {
+  font-size: 19px;
+  color: var(--text) !important;
+  max-width: 850px;
+}
+
+.econ-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.econ-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
+}
+
+.econ-card .tag {
+  color: var(--red-light);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.econ-card h3 { font-size: 23px; }
+
+.econ-card p { margin-bottom: 0; }
+
+.econ-image {
+  margin: 35px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.econ-image img {
+  display: block;
+  width: 100%;
+  max-height: 490px;
+  object-fit: cover;
+  filter: grayscale(25%) contrast(1.05);
+}
+
+.econ-caption {
+  padding: 12px 16px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.econ-note {
+  border-left: 3px solid var(--red);
+  background: #1b1918;
+  padding: 20px 24px;
+  margin: 30px 0;
+}
+
+.econ-note strong { color: var(--text); }
+
+.econ-timeline {
+  border-left: 1px solid #55433e;
+  margin: 35px 0 35px 8px;
+  padding-left: 28px;
+}
+
+.econ-event {
+  position: relative;
+  padding: 0 0 30px;
+}
+
+.econ-event::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  background: var(--red-light);
+  border-radius: 50%;
+}
+
+.econ-year {
+  color: var(--gold);
+  font: 12px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.econ-event h3 {
+  margin: 5px 0;
+  font-size: 21px;
+}
+
+.econ-event p { margin: 0; }
+
+.econ-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0 0;
+}
+
+.econ-tab {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 11px 16px;
+  font: 11px 'DM Mono', monospace;
+  cursor: pointer;
+}
+
+.econ-tab.active,
+.econ-tab:hover {
+  color: white;
+  border-color: var(--red-light);
+  background: #2a1b1a;
+}
+
+.econ-tab-content {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
+  margin-top: 10px;
+}
+
+.econ-tab-content.active { display: block; }
+
+.econ-tab-content h3 { color: var(--text); }
+
+.econ-compare {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.econ-compare th {
+  color: var(--gold);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  text-align: left;
+  background: #211f1d;
+}
+
+.econ-compare th,
+.econ-compare td {
+  border: 1px solid var(--line);
+  padding: 15px;
+  vertical-align: top;
+}
+
+.econ-compare td { color: #c6c1b8; }
+
+.econ-compare td:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.econ-analysis {
+  background: #1b1918;
+  border: 1px solid #49312e;
+  padding: clamp(22px, 4vw, 40px);
+  margin: 35px 0;
+}
+
+.econ-analysis h3 {
+  color: var(--red-light);
+  font-size: 27px;
+}
+
+.econ-quote {
+  font: italic 25px/1.5 'Playfair Display', serif;
+  color: var(--text);
+  border-left: 2px solid var(--gold);
+  padding: 10px 0 10px 25px;
+  margin: 35px 0;
+}
+
+.econ-question {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 25px;
+  margin: 35px 0;
+}
+
+.econ-question h3 { margin-bottom: 10px; }
+
+.econ-question button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 9px 0;
+  padding: 13px 15px;
+  background: #222;
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  font: 14px 'DM Sans', sans-serif;
+}
+
+.econ-question button:hover { border-color: var(--gold); }
+
+.econ-feedback {
+  color: var(--gold);
+  min-height: 25px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.econ-sources {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.econ-sources a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 14px;
+  font-size: 13px;
+}
+
+.econ-sources a:hover {
+  color: white;
+  border-color: var(--red-light);
+}
+
+.econ-footer {
+  padding: 45px 0 0;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@media(max-width:700px) {
+  .econ-section-head { grid-template-columns: 1fr; gap: 5px; }
+  .econ-grid { grid-template-columns: 1fr; }
+  .econ-sources { grid-template-columns: 1fr; }
+  .econ-hero { min-height: 480px; }
+  .econ-compare { font-size: 12px; }
+  .econ-compare th, .econ-compare td { padding: 9px; }
 }
 </style>
-  <link rel="stylesheet" href="menu.css">
+
 <script src="menu.js" defer></script>
 </head>
 
 <body>
+<main class="econ-page">
 
-<nav>
-  <a class="logo" href="index.html">WAR / MEMORY / PEACE</a>
-  <button class="menu" onclick="toggleMenu()">MENU</button>
-  <div class="navlinks" id="navlinks">
-    <a href="#law">INTERNATIONAL LAW</a>
-    <a href="#organizations">ORGANIZATIONS</a>
-    <a href="#cooperation">COOPERATION</a>
-    <a href="#reflection">REFLECTION</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">INTERNATIONAL RELATIONS / PEACE / COOPERATION</div>
-    <h1>BUILDING<br>A <span>NEW</span><br>WORLD.</h1>
-    <p>
-      Beyond borders and conflicts: the institutions,
-      agreements and ideas created to build a more peaceful world.
-    </p>
-    <a href="#law" class="cta">ENTER THE ARCHIVE →</a>
+<header class="econ-hero">
+  <div class="econ-kicker">Archivio storico · Diritto e tecniche amministrative</div>
+  <h1>Il mondo<br>ha bisogno di <span>regole.</span></h1>
+  <p>
+    Dalla fine della Seconda guerra mondiale alla politica internazionale di oggi:
+    come gli Stati cercano di collaborare, mantenere la pace e difendere i propri interessi.
+  </p>
+  <div class="econ-meta">
+    <span>01 / Relazioni internazionali</span>
+    <span>ONU · NATO</span>
+    <span>1945 — OGGI</span>
   </div>
 </header>
 
-<!-- INTERNATIONAL LAW -->
-<section id="law">
-  <div class="section-head reveal">
-    <div class="number">01 / THE FOUNDATIONS</div>
-    <h2>International Law</h2>
-    <p class="intro">
-      An interactive introduction to the rules and principles
-      that regulate relations between states.
-    </p>
-  </div>
+<div class="econ-subnav">
+  <a href="#societa">LA SOCIETÀ INTERNAZIONALE</a>
+  <a href="#onu">ONU</a>
+  <a href="#organi">GLI ORGANI</a>
+  <a href="#nato">NATO</a>
+  <a href="#confronto">CONFRONTO</a>
+  <a href="#attualita">ATTUALITÀ</a>
+  <a href="#verifica">VERIFICA</a>
+</div>
 
-  <div class="law-grid reveal">
-    <div class="law-card" onclick="showLaw(0,this)">
-      <div class="micro">01 / PRINCIPLES</div>
-      <strong>International Law</strong>
-      <p>Rules, principles and relations between states.</p>
-    </div>
-    <div class="law-card" onclick="showLaw(1,this)">
-      <div class="micro">02 / AGREEMENTS</div>
-      <strong>Treaties</strong>
-      <p>Agreements and commitments between countries.</p>
-    </div>
-    <div class="law-card" onclick="showLaw(2,this)">
-      <div class="micro">03 / JUSTICE</div>
-      <strong>International Justice</strong>
-      <p>Courts and the resolution of international disputes.</p>
+<!-- SEZIONE 1 -->
+<section class="econ-section" id="societa">
+  <div class="econ-section-head">
+    <div class="econ-number">01 / CONTESTO</div>
+    <div>
+      <div class="econ-kicker">Il quadro generale</div>
+      <h2>La società internazionale</h2>
     </div>
   </div>
 
-  <div class="law-detail" id="lawDetail">
-    <h3 id="lawTitle">Select a topic</h3>
-    <p id="lawText">Dedicated content will be added here.</p>
-  </div>
-</section>
-
-<!-- ORGANIZATIONS -->
-<section id="organizations" style="background:#151515">
-  <div class="section-head reveal">
-    <div class="number">02 / GLOBAL INSTITUTIONS</div>
-    <h2>International Organizations</h2>
-    <p class="intro">
-      Explore the main international organizations
-      and their role in global relations.
-    </p>
-  </div>
-
-  <div class="organizations reveal">
-    <article class="org-card" onclick="this.classList.toggle('open')">
-      <div class="org-symbol">UN</div>
-      <div class="micro">UNITED NATIONS</div>
-      <h3>The United Nations</h3>
-      <p>International cooperation and collective security.</p>
-      <div class="org-more">
-        <p>Dedicated space for the history, institutions, objectives and functioning of the UN.</p>
-      </div>
-      <div class="hint">CLICK TO EXPLORE +</div>
-    </article>
-
-    <article class="org-card" onclick="this.classList.toggle('open')">
-      <div class="org-symbol">NATO</div>
-      <div class="micro">NORTH ATLANTIC TREATY ORGANIZATION</div>
-      <h3>The NATO</h3>
-      <p>International defence and security cooperation.</p>
-      <div class="org-more">
-        <p>Dedicated space for the history, member states, principles and structure of NATO.</p>
-      </div>
-      <div class="hint">CLICK TO EXPLORE +</div>
-    </article>
-
-    <article class="org-card" onclick="this.classList.toggle('open')">
-      <div class="org-symbol">EU</div>
-      <div class="micro">EUROPEAN UNION</div>
-      <h3>The European Union</h3>
-      <p>European integration and shared institutions.</p>
-      <div class="org-more">
-        <p>Dedicated space for the history, institutions, objectives and functioning of the EU.</p>
-      </div>
-      <div class="hint">CLICK TO EXPLORE +</div>
-    </article>
-
-    <article class="org-card" onclick="this.classList.toggle('open')">
-      <div class="org-symbol">CIJ</div>
-      <div class="micro">INTERNATIONAL JUSTICE</div>
-      <h3>International Courts</h3>
-      <p>Legal mechanisms and international disputes.</p>
-      <div class="org-more">
-        <p>Dedicated space for international courts, their roles and their legal framework.</p>
-      </div>
-      <div class="hint">CLICK TO EXPLORE +</div>
-    </article>
-  </div>
-</section>
-
-<!-- COOPERATION -->
-<section id="cooperation">
-  <div class="section-head reveal">
-    <div class="number">03 / WORKING TOGETHER</div>
-    <h2>International Cooperation</h2>
-    <p class="intro">
-      Different institutions, different responsibilities:
-      explore their roles through this interactive comparison.
-    </p>
-  </div>
-
-  <div class="comparison reveal">
-    <div class="compare-buttons">
-      <button class="active" onclick="compare(0,this)">UNITED NATIONS</button>
-      <button onclick="compare(1,this)">NATO</button>
-      <button onclick="compare(2,this)">EUROPEAN UNION</button>
-    </div>
-    <div class="compare-content">
-      <div class="micro">INSTITUTIONAL PROFILE</div>
-      <h3 id="compareTitle">United Nations</h3>
-      <p id="compareText">A dedicated area for its objectives, responsibilities and international role.</p>
-    </div>
-  </div>
-</section>
-
-<!-- REFLECTION -->
-<section id="reflection" class="final">
-  <div class="number">04 / FINAL REFLECTION</div>
-  <h2>Can international cooperation prevent future wars?</h2>
-  <p>
-    A question about the role of institutions,
-    international law and shared responsibility.
+  <p class="econ-lead">
+    Il mondo è composto da numerosi Stati indipendenti, con culture, interessi,
+    economie e sistemi politici differenti. Questi Stati formano la
+    <strong>società internazionale</strong>.
   </p>
 
-  <div class="question">
-    <p>What is the most important foundation for lasting peace?</p>
-    <button onclick="answer(0)">DIALOGUE</button>
-    <button onclick="answer(1)">INTERNATIONAL LAW</button>
-    <button onclick="answer(2)">COOPERATION</button>
-    <div id="answer"></div>
+  <p>
+    La convivenza tra Paesi non è sempre semplice: possono nascere conflitti
+    territoriali, crisi economiche, tensioni politiche e guerre. Per evitare
+    che ogni controversia si trasformi in uno scontro, gli Stati hanno sviluppato
+    regole comuni e strumenti di cooperazione.
+  </p>
+
+  <div class="econ-grid">
+    <article class="econ-card">
+      <span class="tag">01 / REGOLE</span>
+      <h3>Diritto internazionale</h3>
+      <p>
+        È l'insieme delle norme che regolano i rapporti tra gli Stati e altri
+        soggetti internazionali. Stabilisce diritti, obblighi e principi
+        da rispettare nelle relazioni tra Paesi.
+      </p>
+    </article>
+    <article class="econ-card">
+      <span class="tag">02 / COOPERAZIONE</span>
+      <h3>Organizzazioni internazionali</h3>
+      <p>
+        Sono organismi creati dagli Stati attraverso accordi e trattati.
+        Hanno obiettivi comuni e strutture permanenti che permettono di
+        collaborare su questioni politiche, economiche, umanitarie e militari.
+      </p>
+    </article>
+  </div>
+
+  <div class="econ-note">
+    <strong>Le principali fonti del diritto internazionale</strong>
+    <p>
+      Tra le fonti più importanti troviamo i trattati internazionali,
+      le consuetudini internazionali e i principi generali del diritto.
+      Le decisioni delle corti internazionali e gli atti delle organizzazioni
+      internazionali contribuiscono inoltre all'applicazione e allo sviluppo
+      delle norme internazionali.
+    </p>
+  </div>
+
+  <h3>Il ruolo dell'Italia</h3>
+  <p>
+    La Costituzione italiana riconosce l'importanza delle relazioni internazionali.
+    L'articolo 10 stabilisce che l'ordinamento italiano si conforma alle norme
+    del diritto internazionale generalmente riconosciute.
+  </p>
+  <p>
+    L'articolo 11 afferma che l'Italia ripudia la guerra come strumento di offesa
+    e consente, in condizioni di parità con gli altri Stati, limitazioni di
+    sovranità necessarie a un ordinamento che assicuri pace e giustizia fra le
+    Nazioni. È uno dei fondamenti della partecipazione italiana alle
+    organizzazioni internazionali.
+  </p>
+</section>
+
+<!-- SEZIONE 2 -->
+<section class="econ-section" id="onu">
+  <div class="econ-section-head">
+    <div class="econ-number">02 / 1945</div>
+    <div>
+      <div class="econ-kicker">Un progetto nato dalla guerra</div>
+      <h2>L'Organizzazione delle Nazioni Unite</h2>
+    </div>
+  </div>
+
+  <figure class="econ-image">
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/UN_San_Francisco_Delegates_1945.jpg"
+      alt="Delegati alla conferenza di San Francisco del 1945">
+    <figcaption class="econ-caption">
+      SAN FRANCISCO, 1945 / LA CONFERENZA CHE PORTÒ ALLA NASCITA DELL'ONU
+    </figcaption>
+  </figure>
+
+  <p class="econ-lead">
+    L'ONU, Organizzazione delle Nazioni Unite, nasce nel 1945, alla fine della
+    Seconda guerra mondiale. Il suo obiettivo principale è impedire che
+    un conflitto di quelle dimensioni possa ripetersi.
+  </p>
+
+  <p>
+    La Carta delle Nazioni Unite venne firmata a San Francisco il 26 giugno 1945
+    ed entrò in vigore il 24 ottobre dello stesso anno. L'organizzazione ha sede
+    principale a New York e oggi comprende <strong>193 Stati membri</strong>.
+  </p>
+
+  <div class="econ-grid">
+    <article class="econ-card">
+      <span class="tag">OBIETTIVO 01</span>
+      <h3>Pace e sicurezza</h3>
+      <p>
+        Prevenire le guerre, affrontare le minacce alla pace e favorire
+        la soluzione pacifica delle controversie internazionali.
+      </p>
+    </article>
+    <article class="econ-card">
+      <span class="tag">OBIETTIVO 02</span>
+      <h3>Cooperazione tra popoli</h3>
+      <p>
+        Promuovere i diritti umani, lo sviluppo economico e sociale,
+        la collaborazione culturale e gli interventi umanitari.
+      </p>
+    </article>
+  </div>
+
+  <div class="econ-note">
+    <strong>Un principio fondamentale</strong>
+    <p>
+      Ogni Stato membro è formalmente sovrano e ha diritto a partecipare
+      all'Assemblea generale. Tuttavia, nel Consiglio di sicurezza cinque
+      Paesi dispongono di un potere speciale: il diritto di veto.
+    </p>
   </div>
 </section>
 
-<footer>
-  <span>INTERNATIONAL COOPERATION / DIGITAL ARCHIVE</span>
-  <a href="index.html">← BACK TO HOMEPAGE</a>
+<!-- SEZIONE 3 -->
+<section class="econ-section" id="organi">
+  <div class="econ-section-head">
+    <div class="econ-number">03 / STRUTTURA</div>
+    <div>
+      <div class="econ-kicker">Come funziona</div>
+      <h2>Gli organi principali dell'ONU</h2>
+    </div>
+  </div>
+
+  <p>
+    Per svolgere i propri compiti, l'ONU si avvale di diversi organi.
+    Ognuno ha funzioni specifiche e contribuisce al funzionamento
+    dell'organizzazione.
+  </p>
+
+  <figure class="econ-image">
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/UN_Security_Council.jpg"
+      alt="Sala del Consiglio di sicurezza delle Nazioni Unite">
+    <figcaption class="econ-caption">
+      IL CONSIGLIO DI SICUREZZA DELLE NAZIONI UNITE
+    </figcaption>
+  </figure>
+
+  <div class="econ-tabs">
+    <button class="econ-tab active" onclick="showUN('assemblea',this)">ASSEMBLEA GENERALE</button>
+    <button class="econ-tab" onclick="showUN('sicurezza',this)">CONSIGLIO DI SICUREZZA</button>
+    <button class="econ-tab" onclick="showUN('segretario',this)">SEGRETARIO GENERALE</button>
+    <button class="econ-tab" onclick="showUN('corte',this)">CORTE INTERNAZIONALE</button>
+    <button class="econ-tab" onclick="showUN('agenzie',this)">AGENZIE</button>
+  </div>
+
+  <div class="econ-tab-content active" id="un-assemblea">
+    <h3>1. Assemblea generale</h3>
+    <p>
+      È composta dai rappresentanti di tutti i 193 Stati membri.
+      Ogni Stato dispone di un voto.
+    </p>
+    <p>
+      Discute le principali questioni internazionali, approva il bilancio
+      e formula raccomandazioni. Le sue risoluzioni, nella maggior parte
+      dei casi, non sono giuridicamente vincolanti, ma possono avere
+      un forte peso politico e diplomatico.
+    </p>
+  </div>
+
+  <div class="econ-tab-content" id="un-sicurezza">
+    <h3>2. Consiglio di sicurezza</h3>
+    <p>
+      È composto da 15 membri: cinque permanenti e dieci non permanenti,
+      eletti dall'Assemblea generale per un mandato di due anni.
+    </p>
+    <p>
+      I cinque membri permanenti sono Stati Uniti, Russia, Cina,
+      Francia e Regno Unito. Hanno il diritto di veto: il voto contrario
+      di uno di loro può bloccare una decisione sostanziale.
+    </p>
+    <p>
+      Il Consiglio ha la responsabilità principale del mantenimento
+      della pace e della sicurezza internazionale. Può imporre sanzioni,
+      chiedere cessate il fuoco e autorizzare determinate operazioni.
+    </p>
+    <p>
+      Le sue decisioni, quando adottate secondo la Carta, sono vincolanti
+      per gli Stati membri.
+    </p>
+  </div>
+
+  <div class="econ-tab-content" id="un-segretario">
+    <h3>3. Segretario generale</h3>
+    <p>
+      È il principale rappresentante e responsabile amministrativo
+      dell'organizzazione. Svolge attività diplomatiche, politiche
+      e di coordinamento.
+    </p>
+    <p>
+      Viene nominato dall'Assemblea generale su raccomandazione
+      del Consiglio di sicurezza, normalmente per un mandato di cinque anni,
+      rinnovabile.
+    </p>
+  </div>
+
+  <div class="econ-tab-content" id="un-corte">
+    <h3>4. Corte internazionale di giustizia</h3>
+    <p>
+      Ha sede all'Aia, nei Paesi Bassi, ed è il principale organo
+      giudiziario delle Nazioni Unite.
+    </p>
+    <p>
+      È composta da 15 giudici eletti per nove anni dall'Assemblea generale
+      e dal Consiglio di sicurezza. Risolve controversie giuridiche tra Stati
+      che accettano la sua giurisdizione e fornisce pareri consultivi
+      su questioni di diritto internazionale.
+    </p>
+  </div>
+
+  <div class="econ-tab-content" id="un-agenzie">
+    <h3>5. Agenzie e organizzazioni collegate</h3>
+    <p>
+      L'ONU collabora con numerosi organismi specializzati che operano
+      in settori specifici:
+    </p>
+    <ul>
+      <li><strong>UNESCO:</strong> educazione, scienza e cultura.</li>
+      <li><strong>UNICEF:</strong> tutela dei diritti e del benessere dei bambini.</li>
+      <li><strong>FAO:</strong> alimentazione e agricoltura.</li>
+      <li><strong>OMS:</strong> salute pubblica e cooperazione sanitaria.</li>
+      <li><strong>OIL:</strong> diritti e condizioni di lavoro.</li>
+    </ul>
+  </div>
+
+  <div class="econ-note">
+    <strong>Attenzione: ONU e caschi blu</strong>
+    <p>
+      Le missioni di peacekeeping possono essere impiegate per monitorare
+      accordi di pace, proteggere civili e favorire la stabilità.
+      I caschi blu non sono un esercito permanente dell'ONU: i militari
+      vengono messi a disposizione dagli Stati membri e operano secondo
+      specifici mandati.
+    </p>
+  </div>
+</section>
+
+<!-- SEZIONE 4 -->
+<section class="econ-section" id="nato">
+  <div class="econ-section-head">
+    <div class="econ-number">04 / 1949</div>
+    <div>
+      <div class="econ-kicker">Sicurezza collettiva</div>
+      <h2>La NATO</h2>
+    </div>
+  </div>
+
+  <figure class="econ-image">
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/NATO_Summit_in_Washington_1999.jpg"
+      alt="Riunione del Consiglio atlantico a Washington nel 1999">
+    <figcaption class="econ-caption">
+      WASHINGTON, 1999 / VERTICE NATO PER IL CINQUANTESIMO ANNIVERSARIO
+    </figcaption>
+  </figure>
+
+  <p class="econ-lead">
+    La NATO, Organizzazione del Trattato dell'Atlantico del Nord,
+    è un'alleanza politica e militare fondata il 4 aprile 1949.
+    Il suo principio centrale è la difesa collettiva.
+  </p>
+
+  <p>
+    Nacque nel clima della Guerra fredda, quando gli Stati Uniti e i Paesi
+    dell'Europa occidentale volevano creare un sistema comune di sicurezza
+    di fronte alla crescente contrapposizione con l'Unione Sovietica.
+  </p>
+
+  <p>
+    Il trattato fu firmato inizialmente da 12 Paesi. Con il passare dei decenni
+    l'alleanza si è allargata e oggi comprende <strong>32 Stati membri</strong>.
+    La sede principale si trova a Bruxelles, in Belgio.
+  </p>
+
+  <div class="econ-note">
+    <strong>La NATO oggi</strong>
+    <p>
+      La NATO non è soltanto un'organizzazione militare: è anche una struttura
+      di consultazione politica. Le decisioni vengono prese attraverso
+      il principio del consenso, cioè con l'accordo di tutti gli alleati.
+    </p>
+  </div>
+
+  <h3>L'articolo 5: uno per tutti, tutti per uno</h3>
+  <p>
+    L'articolo 5 del Trattato stabilisce che un attacco armato contro uno
+    o più membri nell'area prevista dal trattato viene considerato
+    un attacco contro tutti.
+  </p>
+  <p>
+    Gli altri membri si impegnano ad assistere il Paese attaccato.
+    Questo aiuto può comprendere anche l'uso della forza militare,
+    ma non significa che ogni Stato debba automaticamente dichiarare guerra:
+    ciascun alleato decide quali misure ritiene necessarie per contribuire
+    alla sicurezza comune.
+  </p>
+
+  <div class="econ-quote">
+    «Un attacco contro uno è considerato un attacco contro tutti.»
+  </div>
+
+  <h3>La NATO durante e dopo la Guerra fredda</h3>
+  <div class="econ-timeline">
+    <div class="econ-event">
+      <div class="econ-year">1949</div>
+      <h3>Nasce la NATO</h3>
+      <p>
+        Dodici Paesi firmano il Trattato di Washington per creare
+        un'alleanza di difesa collettiva.
+      </p>
+    </div>
+    <div class="econ-event">
+      <div class="econ-year">1955</div>
+      <h3>Il Patto di Varsavia</h3>
+      <p>
+        L'Unione Sovietica e diversi Paesi dell'Europa orientale
+        costituiscono un'alleanza militare contrapposta alla NATO.
+      </p>
+    </div>
+    <div class="econ-event">
+      <div class="econ-year">1989–1991</div>
+      <h3>La fine della Guerra fredda</h3>
+      <p>
+        Cade il Muro di Berlino, si dissolve il Patto di Varsavia
+        e successivamente si scioglie l'Unione Sovietica.
+      </p>
+    </div>
+    <div class="econ-event">
+      <div class="econ-year">2001</div>
+      <h3>L'articolo 5 viene attivato</h3>
+      <p>
+        Dopo gli attentati terroristici dell'11 settembre negli Stati Uniti,
+        la NATO invoca per la prima volta nella sua storia l'articolo 5.
+      </p>
+    </div>
+    <div class="econ-event">
+      <div class="econ-year">2023–2024</div>
+      <h3>Nuovi membri</h3>
+      <p>
+        Finlandia e Svezia entrano nell'Alleanza, portando il numero
+        dei membri a 32.
+      </p>
+    </div>
+  </div>
+
+  <h3>Il principale organo decisionale</h3>
+  <p>
+    Il Consiglio Nord Atlantico è il principale organo politico della NATO.
+    È composto dai rappresentanti di tutti gli Stati membri e può riunirsi
+    a livello di ambasciatori, ministri o capi di Stato e di governo.
+    Le decisioni vengono prese per consenso, non attraverso una votazione
+    a maggioranza.
+  </p>
+</section>
+
+<!-- SEZIONE 5 -->
+<section class="econ-section" id="confronto">
+  <div class="econ-section-head">
+    <div class="econ-number">05 / ANALISI</div>
+    <div>
+      <div class="econ-kicker">Due organizzazioni, due funzioni</div>
+      <h2>ONU e NATO a confronto</h2>
+    </div>
+  </div>
+
+  <p class="econ-lead">
+    ONU e NATO si occupano entrambe di sicurezza internazionale,
+    ma hanno natura, obiettivi e strumenti molto diversi.
+  </p>
+
+  <table class="econ-compare">
+    <thead>
+      <tr>
+        <th>ASPETTO</th>
+        <th>ONU</th>
+        <th>NATO</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Fondazione</td>
+        <td>1945</td>
+        <td>1949</td>
+      </tr>
+      <tr>
+        <td>Natura</td>
+        <td>Organizzazione internazionale universale</td>
+        <td>Alleanza politica e militare</td>
+      </tr>
+      <tr>
+        <td>Membri</td>
+        <td>193 Stati</td>
+        <td>32 Stati</td>
+      </tr>
+      <tr>
+        <td>Obiettivo principale</td>
+        <td>Pace, sicurezza e cooperazione internazionale</td>
+        <td>Difesa collettiva e sicurezza degli alleati</td>
+      </tr>
+      <tr>
+        <td>Decisioni</td>
+        <td>Dipendono dall'organo: alcune sono vincolanti, altre no</td>
+        <td>Prese per consenso tra gli alleati</td>
+      </tr>
+      <tr>
+        <td>Sede principale</td>
+        <td>New York</td>
+        <td>Bruxelles</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="econ-analysis">
+    <div class="econ-kicker">Una distinzione fondamentale</div>
+    <h3>L'ONU cerca di costruire regole comuni. La NATO protegge i propri alleati.</h3>
+    <p>
+      L'ONU riunisce quasi tutti gli Stati del mondo e punta a mantenere
+      la pace attraverso il diritto internazionale, la diplomazia e la
+      cooperazione. La NATO è invece un'alleanza tra Paesi che hanno assunto
+      un impegno reciproco di difesa.
+    </p>
+    <p>
+      Le due organizzazioni non sono alternative: il Trattato NATO richiama
+      il diritto di autodifesa individuale e collettiva riconosciuto
+      dall'articolo 51 della Carta delle Nazioni Unite.
+    </p>
+  </div>
+</section>
+
+<!-- SEZIONE 6 -->
+<section class="econ-section" id="attualita">
+  <div class="econ-section-head">
+    <div class="econ-number">06 / OGGI</div>
+    <div>
+      <div class="econ-kicker">Storia e attualità</div>
+      <h2>Quando la diplomazia incontra i suoi limiti</h2>
+    </div>
+  </div>
+
+  <p class="econ-lead">
+    Le organizzazioni internazionali sono nate per ridurre il rischio
+    di guerre e affrontare le crisi attraverso la cooperazione.
+    Ma cosa succede quando gli Stati non riescono a trovare un accordo?
+  </p>
+
+  <h3>Il problema del diritto di veto</h3>
+  <p>
+    Uno dei principali limiti dell'ONU è il potere di veto dei cinque membri
+    permanenti del Consiglio di sicurezza. Questo meccanismo è stato introdotto
+    nel 1945 per coinvolgere le grandi potenze nelle decisioni internazionali,
+    ma può anche bloccare l'intervento dell'organizzazione.
+  </p>
+  <p>
+    Se uno dei cinque membri permanenti vota contro una risoluzione sostanziale,
+    questa non viene approvata. Di conseguenza, anche quando molti Paesi
+    sostengono una proposta, il Consiglio può rimanere paralizzato.
+  </p>
+
+  <div class="econ-analysis">
+    <div class="econ-kicker">Caso di studio / Ucraina</div>
+    <h3>La guerra in Ucraina e il limite del Consiglio di sicurezza</h3>
+    <p>
+      Nel febbraio 2022 la Russia ha avviato l'invasione su vasta scala
+      dell'Ucraina. La situazione ha mostrato una difficoltà strutturale
+      dell'ONU: la Russia, essendo membro permanente del Consiglio di sicurezza,
+      può utilizzare il proprio veto per bloccare decisioni sostanziali
+      che la riguardano.
+    </p>
+    <p>
+      Il 2 marzo 2022 l'Assemblea generale ha approvato una risoluzione
+      che condannava l'aggressione contro l'Ucraina con 141 voti favorevoli,
+      5 contrari e 35 astensioni.
+    </p>
+    <p>
+      La risoluzione ha avuto un importante valore politico e diplomatico,
+      ma non ha potuto sostituire un'azione vincolante del Consiglio
+      di sicurezza né fermare direttamente il conflitto.
+    </p>
+    <p>
+      <strong>Il punto critico:</strong> l'ONU può esprimere una posizione
+      condivisa da una larga maggioranza di Stati, ma non sempre riesce
+      a trasformarla in un intervento efficace.
+    </p>
+  </div>
+
+  <h3>Le contraddizioni della sicurezza collettiva</h3>
+  <p>
+    Anche la NATO è al centro di dibattiti e critiche. Da una parte,
+    i suoi sostenitori ritengono che la difesa collettiva scoraggi
+    possibili aggressioni e protegga gli Stati membri.
+  </p>
+  <p>
+    Dall'altra, alcuni osservatori temono che l'espansione delle alleanze
+    militari e la contrapposizione tra blocchi possano aumentare le tensioni
+    internazionali. È quindi importante distinguere tra la funzione
+    dichiarata di un'organizzazione e gli effetti concreti delle sue scelte
+    politiche e strategiche.
+  </p>
+
+  <div class="econ-note">
+    <strong>Una riflessione da non dimenticare</strong>
+    <p>
+      La presenza di organizzazioni internazionali non elimina automaticamente
+      le guerre. La loro efficacia dipende anche dalla volontà degli Stati
+      di rispettare gli accordi e di mettere la cooperazione davanti
+      agli interessi nazionali.
+    </p>
+  </div>
+</section>
+
+<!-- SEZIONE 7 -->
+<section class="econ-section" id="verifica">
+  <div class="econ-section-head">
+    <div class="econ-number">07 / VERIFICA</div>
+    <div>
+      <div class="econ-kicker">Mettiti alla prova</div>
+      <h2>Quanto hai capito?</h2>
+    </div>
+  </div>
+
+  <p>
+    Tre domande per verificare le conoscenze e distinguere
+    le funzioni delle due organizzazioni.
+  </p>
+
+  <div class="econ-question">
+    <h3>01. Qual è l'obiettivo principale dell'ONU?</h3>
+    <button onclick="answer(this,false,'Non proprio. L’ONU ha un obiettivo più ampio: pace, sicurezza e cooperazione internazionale.')">
+      A — Difendere militarmente solo i Paesi europei.
+    </button>
+    <button onclick="answer(this,true,'Esatto. La pace e la sicurezza internazionale sono tra gli scopi fondamentali dell’ONU.')">
+      B — Mantenere la pace e favorire la cooperazione tra gli Stati.
+    </button>
+    <button onclick="answer(this,false,'No. L’ONU non è un’organizzazione commerciale.')">
+      C — Regolare esclusivamente il commercio mondiale.
+    </button>
+    <div class="econ-feedback"></div>
+  </div>
+
+  <div class="econ-question">
+    <h3>02. Che cosa stabilisce l'articolo 5 della NATO?</h3>
+    <button onclick="answer(this,false,'No. Non riguarda l’ingresso automatico in guerra.')">
+      A — Ogni membro deve dichiarare guerra immediatamente.
+    </button>
+    <button onclick="answer(this,true,'Corretto. Un attacco contro un alleato viene considerato un attacco contro tutti, che si impegnano ad assisterlo.')">
+      B — Un attacco contro un membro è considerato un attacco contro tutti.
+    </button>
+    <button onclick="answer(this,false,'No. L’articolo 5 riguarda la difesa collettiva.')">
+      C — Tutti i membri devono uscire dall’ONU.
+    </button>
+    <div class="econ-feedback"></div>
+  </div>
+
+  <div class="econ-question">
+    <h3>03. Perché il veto può limitare l'azione dell'ONU?</h3>
+    <button onclick="answer(this,true,'Esatto. Il voto contrario di un membro permanente può bloccare una decisione sostanziale del Consiglio di sicurezza.')">
+      A — Perché un membro permanente può bloccare una decisione sostanziale.
+    </button>
+    <button onclick="answer(this,false,'No. L’Assemblea generale comprende tutti i 193 Stati membri.')">
+      B — Perché solo cinque Stati fanno parte dell’ONU.
+    </button>
+    <button onclick="answer(this,false,'No. Il veto è un potere specifico dei cinque membri permanenti del Consiglio di sicurezza.')">
+      C — Perché ogni Stato può bloccare qualsiasi decisione.
+    </button>
+    <div class="econ-feedback"></div>
+  </div>
+</section>
+
+<!-- FONTI -->
+<section class="econ-section" id="fonti">
+  <div class="econ-section-head">
+    <div class="econ-number">08 / DOCUMENTI</div>
+    <div>
+      <div class="econ-kicker">Approfondimento</div>
+      <h2>Fonti e documenti</h2>
+    </div>
+  </div>
+
+  <p>
+    Per approfondire gli argomenti sono stati consultati documenti
+    istituzionali e fonti storiche.
+  </p>
+
+  <div class="econ-sources">
+    <a href="https://www.un.org/en/about-us/un-charter" target="_blank" rel="noopener">
+      ONU — Carta delle Nazioni Unite ↗
+    </a>
+    <a href="https://www.un.org/en/about-us/main-organs" target="_blank" rel="noopener">
+      ONU — I principali organi ↗
+    </a>
+    <a href="https://main.un.org/securitycouncil/en/content/current-members" target="_blank" rel="noopener">
+      ONU — Consiglio di sicurezza ↗
+    </a>
+    <a href="https://www.nato.int/en/what-we-do/introduction-to-nato" target="_blank" rel="noopener">
+      NATO — Introduzione all'Alleanza ↗
+    </a>
+    <a href="https://www.nato.int/en/what-we-do/introduction-to-nato/collective-defence-and-article-5" target="_blank" rel="noopener">
+      NATO — Articolo 5 e difesa collettiva ↗
+    </a>
+    <a href="https://digitallibrary.un.org/record/3965290" target="_blank" rel="noopener">
+      ONU — Risoluzione sull'Ucraina, 2022 ↗
+    </a>
+  </div>
+</section>
+
+<footer class="econ-footer">
+  ARCHIVIO STORICO · ECONOMIA · ORGANIZZAZIONI INTERNAZIONALI
+  <br><br>
+  ISTRUZIONI PER SOPRAVVIVERE ALLA GUERRA, MAPPE PER COSTRUIRE LA PACE
 </footer>
 
+</main>
+
 <script>
-function toggleMenu(){
-  document.getElementById("navlinks").classList.toggle("open");
-}
-
-// INTERNATIONAL LAW
-const lawTopics=[
-  ["International Law","Dedicated space for definitions, principles and sources of international law."],
-  ["International Treaties","Dedicated space for agreements, conventions and international commitments."],
-  ["International Justice","Dedicated space for courts, legal procedures and dispute resolution."]
-];
-
-function showLaw(index,button){
-  document.querySelectorAll(".law-card").forEach(el=>el.classList.remove("active"));
-  button.classList.add("active");
-  document.getElementById("lawTitle").textContent=lawTopics[index][0];
-  document.getElementById("lawText").textContent=lawTopics[index][1];
-  document.getElementById("lawDetail").classList.add("show");
-}
-
-// INSTITUTION COMPARISON
-const comparisons=[
-  ["United Nations","Dedicated space for the purposes, institutions and role of the United Nations."],
-  ["NATO","Dedicated space for collective defence, member states and the organization of NATO."],
-  ["European Union","Dedicated space for European integration, institutions and cooperation."]
-];
-
-function compare(index,button){
-  document.querySelectorAll(".compare-buttons button").forEach(el=>el.classList.remove("active"));
-  button.classList.add("active");
-  document.getElementById("compareTitle").textContent=comparisons[index][0];
-  document.getElementById("compareText").textContent=comparisons[index][1];
-}
-
-// FINAL QUESTION
-const answers=[
-  "Dialogue makes it possible to resolve disagreements without violence.",
-  "International law establishes shared rules and responsibilities.",
-  "Cooperation allows countries to face common challenges together."
-];
-
-function answer(index){
-  document.getElementById("answer").textContent=answers[index];
-}
-
-// SCROLL ANIMATIONS
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting) entry.target.classList.add("visible");
+function showUN(id, button) {
+  document.querySelectorAll('.econ-tab-content').forEach(el => {
+    el.classList.remove('active');
   });
-},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  document.querySelectorAll('.econ-tab').forEach(el => {
+    el.classList.remove('active');
+  });
+
+  document.getElementById('un-' + id).classList.add('active');
+  button.classList.add('active');
+}
+
+function answer(button, correct, message) {
+  const question = button.closest('.econ-question');
+  const feedback = question.querySelector('.econ-feedback');
+
+  question.querySelectorAll('button').forEach(el => {
+    el.style.borderColor = 'var(--line)';
+    el.style.background = '#222';
+  });
+
+  button.style.borderColor = correct ? '#8b9b70' : '#a34a43';
+  button.style.background = correct ? '#20291f' : '#2b1d1b';
+
+  feedback.textContent = message;
+}
 </script>
 
 </body>
